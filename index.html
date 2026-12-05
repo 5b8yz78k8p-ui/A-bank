@@ -122,26 +122,14 @@
   }
   .lock-note.unlocked { background: rgba(0,230,118,.1); border-color: rgba(0,230,118,.3); color: #69f0ae; }
 
-  .tap-zone {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 10px 0;
-  }
+  .tap-zone { display: flex; flex-direction: column; align-items: center; padding: 10px 0; }
   .tap-coin {
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
+    width: 180px; height: 180px; border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #ffe082, #ffc107, #ff8f00);
     border: 6px solid #ffb300;
     box-shadow: 0 10px 30px rgba(255,193,7,.4), inset 0 -8px 20px rgba(0,0,0,.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 80px;
-    cursor: pointer;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
+    display: flex; align-items: center; justify-content: center; font-size: 80px;
+    cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
     transition: transform .08s;
   }
   .tap-coin:active { transform: scale(0.92); }
@@ -151,43 +139,77 @@
   .tap-info { margin-top: 14px; font-size: 13px; color: #8a99ad; text-align: center; }
   .tap-info b { color: #00e676; }
 
+  /* Поле ввода суммы */
+  .amount-input-wrap {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .amount-input {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 20px;
+    font-weight: 700;
+    background: #0c1116;
+    border: 2px solid #2a3441;
+    border-radius: 12px;
+    color: #fff;
+    outline: none;
+    transition: .2s;
+  }
+  .amount-input:focus { border-color: #00e676; }
+  .amount-input::placeholder { color: #4a5568; font-weight: 500; font-size: 16px; }
+  .amount-apply {
+    padding: 0 20px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #00c853, #1de9b6);
+    color: #06281a;
+    white-space: nowrap;
+    transition: .15s;
+  }
+  .amount-apply:hover:not(:disabled) { filter: brightness(1.1); }
+  .amount-apply:active:not(:disabled) { transform: scale(0.96); }
+  .amount-apply:disabled { opacity: .35; cursor: not-allowed; filter: grayscale(1); }
+  .amount-apply.danger { background: linear-gradient(90deg, #ff5252, #ff1744); color: #fff; }
+
+  .quick-label { font-size: 11px; color: #8a99ad; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .quick-btn {
+    padding: 10px;
+    border: 1px solid #2a3441;
+    border-radius: 10px;
+    background: #0c1116;
+    color: #e0e6ed;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .quick-btn:hover:not(:disabled) { border-color: #00e676; color: #00e676; }
+  .quick-btn:disabled { opacity: .35; cursor: not-allowed; }
+  .quick-btn.danger:hover:not(:disabled) { border-color: #ff5252; color: #ff5252; }
+
   .modal-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,.75);
-    backdrop-filter: blur(4px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    padding: 20px;
+    position: absolute; inset: 0; background: rgba(0,0,0,.75);
+    backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 20px;
   }
   .modal-overlay.show { display: flex; animation: fade .2s; }
 
   .modal {
-    background: #1a2330;
-    border: 1px solid #2a3441;
-    border-radius: 20px;
-    padding: 24px;
-    width: 100%;
-    max-width: 320px;
-    text-align: center;
+    background: #1a2330; border: 1px solid #2a3441; border-radius: 20px;
+    padding: 24px; width: 100%; max-width: 320px; text-align: center;
   }
   .modal h3 { font-size: 18px; margin-bottom: 6px; color: #00e676; }
   .modal p { font-size: 12px; color: #8a99ad; margin-bottom: 16px; }
   .pin-input {
-    width: 100%;
-    padding: 14px;
-    font-size: 24px;
-    text-align: center;
-    letter-spacing: 12px;
-    font-weight: 800;
-    background: #0c1116;
-    border: 2px solid #2a3441;
-    border-radius: 12px;
-    color: #00e676;
-    outline: none;
-    margin-bottom: 12px;
+    width: 100%; padding: 14px; font-size: 24px; text-align: center; letter-spacing: 12px;
+    font-weight: 800; background: #0c1116; border: 2px solid #2a3441; border-radius: 12px;
+    color: #00e676; outline: none; margin-bottom: 12px;
   }
   .pin-input:focus { border-color: #00e676; }
   .pin-input.error { border-color: #ff5252; animation: shake .3s; }
@@ -201,32 +223,18 @@
   .error-msg { color: #ff5252; font-size: 12px; margin-bottom: 10px; min-height: 16px; }
 
   .toast {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
+    position: absolute; bottom: 20px; left: 50%;
     transform: translateX(-50%) translateY(80px);
-    background: #00e676;
-    color: #06281a;
-    padding: 10px 20px;
-    border-radius: 30px;
-    font-weight: 700;
-    font-size: 13px;
-    transition: .3s;
-    z-index: 200;
-    white-space: nowrap;
+    background: #00e676; color: #06281a; padding: 10px 20px; border-radius: 30px;
+    font-weight: 700; font-size: 13px; transition: .3s; z-index: 200; white-space: nowrap;
     box-shadow: 0 8px 24px rgba(0,230,118,.4);
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.error { background: #ff5252; color: #fff; box-shadow: 0 8px 24px rgba(255,82,82,.4); }
 
   .plus-fly {
-    position: absolute;
-    font-weight: 800;
-    font-size: 20px;
-    color: #00e676;
-    pointer-events: none;
-    animation: flyUp .8s ease-out forwards;
-    z-index: 300;
+    position: absolute; font-weight: 800; font-size: 20px; color: #00e676;
+    pointer-events: none; animation: flyUp .8s ease-out forwards; z-index: 300;
   }
   @keyframes flyUp {
     0% { opacity: 1; transform: translateY(0); }
@@ -276,13 +284,21 @@
 
       <div class="game-card">
         <div class="game-title">💰 Начислить деньги</div>
-        <div class="game-desc">Только администратор может пополнять баланс клиента.</div>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button class="btn topup-btn" data-amount="10" disabled>+ 10 ₽</button>
-          <button class="btn topup-btn" data-amount="50" disabled>+ 50 ₽</button>
-          <button class="btn topup-btn" data-amount="100" disabled>+ 100 ₽</button>
-          <button class="btn topup-btn" data-amount="500" disabled>+ 500 ₽</button>
-          <button class="btn topup-btn" data-amount="1000" disabled>+ 1 000 ₽</button>
+        <div class="game-desc">Введи любую сумму и нажми «Начислить».</div>
+
+        <div class="amount-input-wrap">
+          <input type="number" class="amount-input" id="topupInput" placeholder="Сумма, ₽" min="0" step="0.01">
+          <button class="amount-apply" id="topupApply" disabled>Начислить</button>
+        </div>
+
+        <div class="quick-label">Быстрые суммы</div>
+        <div class="quick-grid">
+          <button class="quick-btn topup-quick" data-amount="10" disabled>+ 10 ₽</button>
+          <button class="quick-btn topup-quick" data-amount="50" disabled>+ 50 ₽</button>
+          <button class="quick-btn topup-quick" data-amount="100" disabled>+ 100 ₽</button>
+          <button class="quick-btn topup-quick" data-amount="500" disabled>+ 500 ₽</button>
+          <button class="quick-btn topup-quick" data-amount="1000" disabled>+ 1 000 ₽</button>
+          <button class="quick-btn topup-quick" data-amount="5000" disabled>+ 5 000 ₽</button>
         </div>
       </div>
     </div>
@@ -292,13 +308,21 @@
 
       <div class="game-card">
         <div class="game-title">💸 Списать деньги</div>
-        <div class="game-desc">Только администратор может списывать средства с баланса клиента.</div>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button class="btn danger withdraw-btn" data-amount="10" disabled>− 10 ₽</button>
-          <button class="btn danger withdraw-btn" data-amount="50" disabled>− 50 ₽</button>
-          <button class="btn danger withdraw-btn" data-amount="100" disabled>− 100 ₽</button>
-          <button class="btn danger withdraw-btn" data-amount="500" disabled>− 500 ₽</button>
-          <button class="btn danger withdraw-btn" data-amount="1000" disabled>− 1 000 ₽</button>
+        <div class="game-desc">Введи любую сумму и нажми «Списать».</div>
+
+        <div class="amount-input-wrap">
+          <input type="number" class="amount-input" id="withdrawInput" placeholder="Сумма, ₽" min="0" step="0.01">
+          <button class="amount-apply danger" id="withdrawApply" disabled>Списать</button>
+        </div>
+
+        <div class="quick-label">Быстрые суммы</div>
+        <div class="quick-grid">
+          <button class="quick-btn danger withdraw-quick" data-amount="10" disabled>− 10 ₽</button>
+          <button class="quick-btn danger withdraw-quick" data-amount="50" disabled>− 50 ₽</button>
+          <button class="quick-btn danger withdraw-quick" data-amount="100" disabled>− 100 ₽</button>
+          <button class="quick-btn danger withdraw-quick" data-amount="500" disabled>− 500 ₽</button>
+          <button class="quick-btn danger withdraw-quick" data-amount="1000" disabled>− 1 000 ₽</button>
+          <button class="quick-btn danger withdraw-quick" data-amount="5000" disabled>− 5 000 ₽</button>
         </div>
       </div>
 
@@ -335,7 +359,7 @@
 const ADMIN_PIN = "5167";
 // =====================================================
 
-const TAP_REWARD = 0.05; // 5 копеек за тап
+const TAP_REWARD = 0.05;
 
 const state = {
   balance: 0,
@@ -393,7 +417,7 @@ function updateLockUI() {
     lockNotes[1].textContent = "🔒 Списание доступно только после ввода пароля";
   }
 
-  document.querySelectorAll(".topup-btn, .withdraw-btn").forEach(b => b.disabled = !state.unlocked);
+  document.querySelectorAll(".topup-quick, .withdraw-quick, .amount-apply").forEach(b => b.disabled = !state.unlocked);
   $("resetBtn").disabled = !state.unlocked;
 }
 
@@ -454,27 +478,54 @@ document.querySelectorAll(".tab").forEach(tab => {
   });
 });
 
-document.querySelectorAll(".topup-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (!state.unlocked) return showToast("Сначала введите пароль", true);
-    const amount = Number(btn.dataset.amount);
-    state.balance += amount;
-    refresh();
-    showToast(`💰 Начислено ${amount.toLocaleString("ru-RU")} ₽`);
-  });
+// ---------- Начисление ----------
+function doTopup(amount) {
+  if (!state.unlocked) return showToast("Сначала введите пароль", true);
+  if (!amount || amount <= 0) return showToast("Введите сумму больше нуля", true);
+  state.balance += amount;
+  refresh();
+  showToast(`💰 Начислено ${formatMoney(amount)} ₽`);
+}
+
+$("topupApply").addEventListener("click", () => {
+  const val = parseFloat($("topupInput").value);
+  doTopup(val);
+  $("topupInput").value = "";
 });
 
-document.querySelectorAll(".withdraw-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (!state.unlocked) return showToast("Сначала введите пароль", true);
-    const amount = Number(btn.dataset.amount);
-    if (state.balance < amount) return showToast("Недостаточно средств на балансе", true);
-    state.balance -= amount;
-    refresh();
-    showToast(`💸 Списано ${amount.toLocaleString("ru-RU")} ₽`);
-  });
+$("topupInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("topupApply").click();
 });
 
+document.querySelectorAll(".topup-quick").forEach(btn => {
+  btn.addEventListener("click", () => doTopup(Number(btn.dataset.amount)));
+});
+
+// ---------- Списание ----------
+function doWithdraw(amount) {
+  if (!state.unlocked) return showToast("Сначала введите пароль", true);
+  if (!amount || amount <= 0) return showToast("Введите сумму больше нуля", true);
+  if (state.balance < amount) return showToast("Недостаточно средств на балансе", true);
+  state.balance -= amount;
+  refresh();
+  showToast(`💸 Списано ${formatMoney(amount)} ₽`);
+}
+
+$("withdrawApply").addEventListener("click", () => {
+  const val = parseFloat($("withdrawInput").value);
+  doWithdraw(val);
+  $("withdrawInput").value = "";
+});
+
+$("withdrawInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("withdrawApply").click();
+});
+
+document.querySelectorAll(".withdraw-quick").forEach(btn => {
+  btn.addEventListener("click", () => doWithdraw(Number(btn.dataset.amount)));
+});
+
+// ---------- Сброс ----------
 $("resetBtn").addEventListener("click", () => {
   if (!state.unlocked) return showToast("Сначала введите пароль", true);
   state.balance = 0;
@@ -484,9 +535,10 @@ $("resetBtn").addEventListener("click", () => {
   showToast("🔄 Всё сброшено");
 });
 
+// ---------- Тапалка ----------
 const tapCoin = $("tapCoin");
 
-function doTap(e) {
+function doTap() {
   state.balance += TAP_REWARD;
   state.tapEarned += TAP_REWARD;
   state.tapCount++;
@@ -510,7 +562,7 @@ function doTap(e) {
 }
 
 tapCoin.addEventListener("click", doTap);
-tapCoin.addEventListener("touchstart", e => { e.preventDefault(); doTap(e); }, { passive: false });
+tapCoin.addEventListener("touchstart", e => { e.preventDefault(); doTap(); }, { passive: false });
 
 refresh();
 </script>
