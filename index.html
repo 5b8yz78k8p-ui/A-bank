@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>А Банк</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #fff;
+  }
+
+  .phone {
+    width: 100%;
+    max-width: 420px;
+    background: #10151c;
+    border-radius: 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    overflow: hidden;
+    border: 1px solid #2a3441;
+    position: relative;
+  }
+
+  .header {
+    background: linear-gradient(120deg, #00c853, #00e676, #1de9b6);
+    padding: 24px 60px 18px 20px;
+    position: relative;
+  }
+  .logo { font-size: 26px; font-weight: 800; letter-spacing: 1px; color: #06281a; }
+  .logo span { background: #06281a; color: #00e676; padding: 0 8px; border-radius: 8px; }
+  .tagline { font-size: 11px; color: #06281a; opacity: 0.75; margin-top: 2px; font-weight: 600; }
+
+  .admin-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(6,40,26,0.3);
+    background: rgba(6,40,26,0.85);
+    color: #00e676;
+    font-size: 24px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: .15s;
+  }
+  .admin-btn:hover { background: #06281a; transform: scale(1.05); }
+  .admin-btn.unlocked {
+    background: #00e676;
+    color: #06281a;
+    box-shadow: 0 0 16px rgba(0,230,118,.7);
+  }
+
+  .balance-card {
+    margin: -30px 16px 0;
+    background: #1a2330;
+    border-radius: 20px;
+    padding: 18px 20px;
+    border: 1px solid #2a3441;
+    position: relative;
+    z-index: 2;
+  }
+  .balance-label { font-size: 12px; color: #8a99ad; text-transform: uppercase; letter-spacing: 1px; }
+  .balance { font-size: 34px; font-weight: 800; color: #00e676; margin: 4px 0; }
+  .balance small { font-size: 16px; color: #8a99ad; font-weight: 500; }
+  .status-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: #8a99ad; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5252; }
+  .dot.on { background: #00e676; box-shadow: 0 0 8px #00e676; }
+
+  .tabs { display: flex; padding: 16px 16px 0; gap: 6px; }
+  .tab {
+    flex: 1; padding: 10px 4px; text-align: center; font-size: 12px; font-weight: 600;
+    color: #8a99ad; background: transparent; border: none; cursor: pointer;
+    border-bottom: 2px solid transparent; transition: .2s;
+  }
+  .tab.active { color: #00e676; border-bottom-color: #00e676; }
+
+  .content { padding: 16px; min-height: 340px; }
+  .panel { display: none; animation: fade .25s; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px);} to {opacity:1; transform:none;} }
+
+  .game-card {
+    background: #1a2330; border: 1px solid #2a3441; border-radius: 16px;
+    padding: 16px; margin-bottom: 10px;
+  }
+  .game-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .game-desc { font-size: 12px; color: #8a99ad; margin-bottom: 12px; line-height: 1.4; }
+
+  .btn {
+    width: 100%; padding: 12px; border: none; border-radius: 12px; cursor: pointer;
+    font-weight: 700; font-size: 14px; transition: .15s;
+    background: linear-gradient(90deg, #00c853, #1de9b6); color: #06281a;
+  }
+  .btn:hover:not(:disabled) { filter: brightness(1.1); }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; filter: grayscale(1); }
+  .btn.secondary { background: #2a3441; color: #e0e6ed; }
+  .btn.danger { background: linear-gradient(90deg, #ff5252, #ff1744); color: #fff; }
+
+  .lock-note {
+    background: rgba(255,82,82,.1);
+    border: 1px solid rgba(255,82,82,.3);
+    color: #ff8a80;
+    font-size: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .lock-note.unlocked { background: rgba(0,230,118,.1); border-color: rgba(0,230,118,.3); color: #69f0ae; }
+
+  .tap-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+  }
+  .tap-coin {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffe082, #ffc107, #ff8f00);
+    border: 6px solid #ffb300;
+    box-shadow: 0 10px 30px rgba(255,193,7,.4), inset 0 -8px 20px rgba(0,0,0,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .08s;
+  }
+  .tap-coin:active { transform: scale(0.92); }
+  .tap-coin.pop { animation: pop .15s; }
+  @keyframes pop { 0%{transform:scale(1);} 50%{transform:scale(1.08);} 100%{transform:scale(1);} }
+
+  .tap-info { margin-top: 14px; font-size: 13px; color: #8a99ad; text-align: center; }
+  .tap-info b { color: #00e676; }
+
+  .modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-overlay.show { display: flex; animation: fade .2s; }
+
+  .modal {
+    background: #1a2330;
+    border: 1px solid #2a3441;
+    border-radius: 20px;
+    padding: 24px;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+  }
+  .modal h3 { font-size: 18px; margin-bottom: 6px; color: #00e676; }
+  .modal p { font-size: 12px; color: #8a99ad; margin-bottom: 16px; }
+  .pin-input {
+    width: 100%;
+    padding: 14px;
+    font-size: 24px;
+    text-align: center;
+    letter-spacing: 12px;
+    font-weight: 800;
+    background: #0c1116;
+    border: 2px solid #2a3441;
+    border-radius: 12px;
+    color: #00e676;
+    outline: none;
+    margin-bottom: 12px;
+  }
+  .pin-input:focus { border-color: #00e676; }
+  .pin-input.error { border-color: #ff5252; animation: shake .3s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .modal-btns { display: flex; gap: 8px; }
+  .modal-btns .btn { flex: 1; }
+  .error-msg { color: #ff5252; font-size: 12px; margin-bottom: 10px; min-height: 16px; }
+
+  .toast {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #00e676;
+    color: #06281a;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+    z-index: 200;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,230,118,.4);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: #ff5252; color: #fff; box-shadow: 0 8px 24px rgba(255,82,82,.4); }
+
+  .plus-fly {
+    position: absolute;
+    font-weight: 800;
+    font-size: 20px;
+    color: #00e676;
+    pointer-events: none;
+    animation: flyUp .8s ease-out forwards;
+    z-index: 300;
+  }
+  @keyframes flyUp {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-80px); }
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="header">
+    <div class="logo">А <span>Банк</span></div>
+    <div class="tagline">ИГРОВОЙ БАНК</div>
+    <button class="admin-btn" id="adminBtn" title="Панель доступа">+</button>
+  </div>
+
+  <div class="balance-card">
+    <div class="balance-label">Баланс клиента</div>
+    <div class="balance" id="balance">0,00 <small>₽</small></div>
+    <div class="status-row">
+      <span class="dot" id="lockDot"></span>
+      <span id="lockText">Управление заблокировано</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="earn">Заработок</button>
+    <button class="tab" data-tab="topup">Начислить</button>
+    <button class="tab" data-tab="withdraw">Списать</button>
+  </div>
+
+  <div class="content">
+
+    <div class="panel active" id="panel-earn">
+      <div class="game-card">
+        <div class="game-title">🪙 Тапалка</div>
+        <div class="game-desc">Нажимай на монету и получай <b style="color:#00e676">+0,05 ₽</b> за каждое нажатие!</div>
+        <div class="tap-zone">
+          <div class="tap-coin" id="tapCoin">🪙</div>
+          <div class="tap-info">Заработано тапами: <b id="tapEarned">0,00 ₽</b><br>Тапов сделано: <b id="tapCount">0</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-topup">
+      <div class="lock-note" id="topupLockNote">🔒 Начисление доступно только после ввода пароля</div>
+
+      <div class="game-card">
+        <div class="game-title">💰 Начислить деньги</div>
+        <div class="game-desc">Только администратор может пополнять баланс клиента.</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button class="btn topup-btn" data-amount="10" disabled>+ 10 ₽</button>
+          <button class="btn topup-btn" data-amount="50" disabled>+ 50 ₽</button>
+          <button class="btn topup-btn" data-amount="100" disabled>+ 100 ₽</button>
+          <button class="btn topup-btn" data-amount="500" disabled>+ 500 ₽</button>
+          <button class="btn topup-btn" data-amount="1000" disabled>+ 1 000 ₽</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-withdraw">
+      <div class="lock-note" id="withdrawLockNote">🔒 Списание доступно только после ввода пароля</div>
+
+      <div class="game-card">
+        <div class="game-title">💸 Списать деньги</div>
+        <div class="game-desc">Только администратор может списывать средства с баланса клиента.</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button class="btn danger withdraw-btn" data-amount="10" disabled>− 10 ₽</button>
+          <button class="btn danger withdraw-btn" data-amount="50" disabled>− 50 ₽</button>
+          <button class="btn danger withdraw-btn" data-amount="100" disabled>− 100 ₽</button>
+          <button class="btn danger withdraw-btn" data-amount="500" disabled>− 500 ₽</button>
+          <button class="btn danger withdraw-btn" data-amount="1000" disabled>− 1 000 ₽</button>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div class="game-title">🔄 Сброс</div>
+        <div class="game-desc">Обнулить баланс и статистику клиента.</div>
+        <button class="btn secondary" id="resetBtn" disabled>Сбросить всё</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal-overlay" id="pinModal">
+    <div class="modal">
+      <h3>🔐 Введите пароль</h3>
+      <p>Доступ к управлению средствами</p>
+      <input type="password" class="pin-input" id="pinInput" maxlength="8" inputmode="numeric" placeholder="••••" autocomplete="off">
+      <div class="error-msg" id="errorMsg"></div>
+      <div class="modal-btns">
+        <button class="btn secondary" id="cancelPin">Отмена</button>
+        <button class="btn" id="submitPin">Войти</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+</div>
+
+<script>
+// =====================================================
+//  🔑 ПАРОЛЬ АДМИНИСТРАТОРА
+// =====================================================
+const ADMIN_PIN = "5167";
+// =====================================================
+
+const TAP_REWARD = 0.05; // 5 копеек за тап
+
+const state = {
+  balance: 0,
+  unlocked: false,
+  tapEarned: 0,
+  tapCount: 0
+};
+
+const $ = id => document.getElementById(id);
+const balanceEl = $("balance");
+const lockDot = $("lockDot");
+const lockText = $("lockText");
+const adminBtn = $("adminBtn");
+const pinModal = $("pinModal");
+const pinInput = $("pinInput");
+const errorMsg = $("errorMsg");
+const toast = $("toast");
+const phoneEl = document.querySelector(".phone");
+
+function showToast(msg, isError = false) {
+  toast.textContent = msg;
+  toast.className = "toast show" + (isError ? " error" : "");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function formatMoney(v) {
+  return v.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function updateBalance() {
+  balanceEl.innerHTML = formatMoney(state.balance) + " <small>₽</small>";
+}
+
+function updateLockUI() {
+  const lockNotes = [$("topupLockNote"), $("withdrawLockNote")];
+
+  if (state.unlocked) {
+    lockDot.classList.add("on");
+    lockText.textContent = "Управление разблокировано";
+    adminBtn.classList.add("unlocked");
+    adminBtn.textContent = "✓";
+    lockNotes.forEach(n => {
+      n.classList.add("unlocked");
+      n.textContent = "✅ Пароль введён — управление открыто";
+    });
+  } else {
+    lockDot.classList.remove("on");
+    lockText.textContent = "Управление заблокировано";
+    adminBtn.classList.remove("unlocked");
+    adminBtn.textContent = "+";
+    lockNotes[0].classList.remove("unlocked");
+    lockNotes[0].textContent = "🔒 Начисление доступно только после ввода пароля";
+    lockNotes[1].classList.remove("unlocked");
+    lockNotes[1].textContent = "🔒 Списание доступно только после ввода пароля";
+  }
+
+  document.querySelectorAll(".topup-btn, .withdraw-btn").forEach(b => b.disabled = !state.unlocked);
+  $("resetBtn").disabled = !state.unlocked;
+}
+
+function updateTapStats() {
+  $("tapEarned").textContent = formatMoney(state.tapEarned) + " ₽";
+  $("tapCount").textContent = state.tapCount;
+}
+
+function refresh() {
+  updateBalance();
+  updateLockUI();
+  updateTapStats();
+}
+
+function openPinModal() {
+  if (state.unlocked) {
+    state.unlocked = false;
+    refresh();
+    showToast("Управление закрыто");
+    return;
+  }
+  pinInput.value = "";
+  errorMsg.textContent = "";
+  pinInput.classList.remove("error");
+  pinModal.classList.add("show");
+  setTimeout(() => pinInput.focus(), 100);
+}
+
+function closePinModal() { pinModal.classList.remove("show"); }
+
+function submitPin() {
+  const val = pinInput.value.trim();
+  if (val === ADMIN_PIN) {
+    state.unlocked = true;
+    closePinModal();
+    refresh();
+    showToast("✅ Пароль верный! Управление открыто");
+  } else {
+    pinInput.classList.add("error");
+    errorMsg.textContent = "Неверный пароль. Попробуйте снова.";
+    pinInput.value = "";
+    setTimeout(() => pinInput.classList.remove("error"), 400);
+  }
+}
+
+adminBtn.addEventListener("click", openPinModal);
+$("cancelPin").addEventListener("click", closePinModal);
+$("submitPin").addEventListener("click", submitPin);
+pinInput.addEventListener("keydown", e => { if (e.key === "Enter") submitPin(); });
+pinModal.addEventListener("click", e => { if (e.target === pinModal) closePinModal(); });
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    tab.classList.add("active");
+    $("panel-" + tab.dataset.tab).classList.add("active");
+  });
+});
+
+document.querySelectorAll(".topup-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (!state.unlocked) return showToast("Сначала введите пароль", true);
+    const amount = Number(btn.dataset.amount);
+    state.balance += amount;
+    refresh();
+    showToast(`💰 Начислено ${amount.toLocaleString("ru-RU")} ₽`);
+  });
+});
+
+document.querySelectorAll(".withdraw-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (!state.unlocked) return showToast("Сначала введите пароль", true);
+    const amount = Number(btn.dataset.amount);
+    if (state.balance < amount) return showToast("Недостаточно средств на балансе", true);
+    state.balance -= amount;
+    refresh();
+    showToast(`💸 Списано ${amount.toLocaleString("ru-RU")} ₽`);
+  });
+});
+
+$("resetBtn").addEventListener("click", () => {
+  if (!state.unlocked) return showToast("Сначала введите пароль", true);
+  state.balance = 0;
+  state.tapEarned = 0;
+  state.tapCount = 0;
+  refresh();
+  showToast("🔄 Всё сброшено");
+});
+
+const tapCoin = $("tapCoin");
+
+function doTap(e) {
+  state.balance += TAP_REWARD;
+  state.tapEarned += TAP_REWARD;
+  state.tapCount++;
+
+  tapCoin.classList.remove("pop");
+  void tapCoin.offsetWidth;
+  tapCoin.classList.add("pop");
+
+  const fly = document.createElement("div");
+  fly.className = "plus-fly";
+  fly.textContent = "+5 коп.";
+  const rect = tapCoin.getBoundingClientRect();
+  const phoneRect = phoneEl.getBoundingClientRect();
+  fly.style.left = (rect.left - phoneRect.left + rect.width / 2 - 30) + "px";
+  fly.style.top = (rect.top - phoneRect.top + rect.height / 2 - 20) + "px";
+  phoneEl.appendChild(fly);
+  setTimeout(() => fly.remove(), 800);
+
+  updateBalance();
+  updateTapStats();
+}
+
+tapCoin.addEventListener("click", doTap);
+tapCoin.addEventListener("touchstart", e => { e.preventDefault(); doTap(e); }, { passive: false });
+
+refresh();
+</script>
+</body>
+</html>
