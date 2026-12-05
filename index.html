@@ -26,7 +26,136 @@
     overflow: hidden;
     border: 1px solid #2a3441;
     position: relative;
+    min-height: 620px;
   }
+
+  /* ===== ЭКРАН ВХОДА ===== */
+  .auth-screen {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 620px;
+    padding: 32px 24px;
+    animation: fade .3s;
+  }
+  .auth-screen.show { display: flex; }
+
+  .auth-logo {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .auth-logo .big {
+    font-size: 42px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .auth-logo .big span {
+    background: #00e676;
+    color: #06281a;
+    padding: 2px 12px;
+    border-radius: 12px;
+  }
+  .auth-logo .sub {
+    font-size: 12px;
+    color: #8a99ad;
+    letter-spacing: 2px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .auth-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .auth-subtitle {
+    font-size: 13px;
+    color: #8a99ad;
+    text-align: center;
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+
+  .auth-field {
+    margin-bottom: 14px;
+  }
+  .auth-field label {
+    display: block;
+    font-size: 12px;
+    color: #8a99ad;
+    margin-bottom: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .auth-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    background: #0c1116;
+    border: 2px solid #2a3441;
+    border-radius: 12px;
+    color: #fff;
+    outline: none;
+    transition: .2s;
+  }
+  .auth-input:focus { border-color: #00e676; }
+  .auth-input.error { border-color: #ff5252; animation: shake .3s; }
+  .auth-input::placeholder { color: #4a5568; font-weight: 500; }
+
+  .pin-auth {
+    text-align: center;
+    letter-spacing: 16px;
+    font-size: 24px;
+    font-weight: 800;
+    padding-left: 24px;
+  }
+
+  .auth-error {
+    color: #ff5252;
+    font-size: 12px;
+    min-height: 16px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .auth-switch {
+    text-align: center;
+    font-size: 13px;
+    color: #8a99ad;
+    margin-top: 16px;
+  }
+  .auth-switch a {
+    color: #00e676;
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .auth-switch a:hover { text-decoration: underline; }
+
+  .user-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: rgba(6,40,26,0.85);
+    color: #00e676;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 5;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ===== ОСНОВНОЙ ЭКРАН ===== */
+  .app-screen { display: none; }
+  .app-screen.show { display: block; }
 
   .header {
     background: linear-gradient(120deg, #00c853, #00e676, #1de9b6);
@@ -62,6 +191,25 @@
     color: #06281a;
     box-shadow: 0 0 16px rgba(0,230,118,.7);
   }
+
+  .logout-btn {
+    position: absolute;
+    top: 18px;
+    right: 66px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(6,40,26,0.3);
+    background: rgba(6,40,26,0.85);
+    color: #ff8a80;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .15s;
+  }
+  .logout-btn:hover { background: #06281a; }
 
   .balance-card {
     margin: -30px 16px 0;
@@ -139,37 +287,18 @@
   .tap-info { margin-top: 14px; font-size: 13px; color: #8a99ad; text-align: center; }
   .tap-info b { color: #00e676; }
 
-  /* Поле ввода суммы */
-  .amount-input-wrap {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
+  .amount-input-wrap { display: flex; gap: 8px; margin-bottom: 10px; }
   .amount-input {
-    flex: 1;
-    padding: 14px 16px;
-    font-size: 20px;
-    font-weight: 700;
-    background: #0c1116;
-    border: 2px solid #2a3441;
-    border-radius: 12px;
-    color: #fff;
-    outline: none;
-    transition: .2s;
+    flex: 1; padding: 14px 16px; font-size: 20px; font-weight: 700;
+    background: #0c1116; border: 2px solid #2a3441; border-radius: 12px;
+    color: #fff; outline: none; transition: .2s;
   }
   .amount-input:focus { border-color: #00e676; }
   .amount-input::placeholder { color: #4a5568; font-weight: 500; font-size: 16px; }
   .amount-apply {
-    padding: 0 20px;
-    border: none;
-    border-radius: 12px;
-    font-weight: 800;
-    font-size: 16px;
-    cursor: pointer;
-    background: linear-gradient(90deg, #00c853, #1de9b6);
-    color: #06281a;
-    white-space: nowrap;
-    transition: .15s;
+    padding: 0 20px; border: none; border-radius: 12px; font-weight: 800; font-size: 16px;
+    cursor: pointer; background: linear-gradient(90deg, #00c853, #1de9b6);
+    color: #06281a; white-space: nowrap; transition: .15s;
   }
   .amount-apply:hover:not(:disabled) { filter: brightness(1.1); }
   .amount-apply:active:not(:disabled) { transform: scale(0.96); }
@@ -179,15 +308,9 @@
   .quick-label { font-size: 11px; color: #8a99ad; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
   .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .quick-btn {
-    padding: 10px;
-    border: 1px solid #2a3441;
-    border-radius: 10px;
-    background: #0c1116;
-    color: #e0e6ed;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    transition: .15s;
+    padding: 10px; border: 1px solid #2a3441; border-radius: 10px;
+    background: #0c1116; color: #e0e6ed; font-weight: 700; font-size: 13px;
+    cursor: pointer; transition: .15s;
   }
   .quick-btn:hover:not(:disabled) { border-color: #00e676; color: #00e676; }
   .quick-btn:disabled { opacity: .35; cursor: not-allowed; }
@@ -245,100 +368,148 @@
 <body>
 <div class="phone">
 
-  <div class="header">
-    <div class="logo">А <span>Банк</span></div>
-    <div class="tagline">ИГРОВОЙ БАНК</div>
-    <button class="admin-btn" id="adminBtn" title="Панель доступа">+</button>
-  </div>
-
-  <div class="balance-card">
-    <div class="balance-label">Баланс клиента</div>
-    <div class="balance" id="balance">0,00 <small>₽</small></div>
-    <div class="status-row">
-      <span class="dot" id="lockDot"></span>
-      <span id="lockText">Управление заблокировано</span>
+  <!-- ================= ЭКРАН РЕГИСТРАЦИИ ================= -->
+  <div class="auth-screen" id="registerScreen">
+    <div class="auth-logo">
+      <div class="big">А <span>Банк</span></div>
+      <div class="sub">ИГРОВОЙ БАНК</div>
     </div>
+    <div class="auth-title">Регистрация</div>
+    <div class="auth-subtitle">Придумай имя и пароль из 4 цифр для входа в банк</div>
+
+    <div class="auth-field">
+      <label>Имя пользователя</label>
+      <input type="text" class="auth-input" id="regName" placeholder="Например, Иван" maxlength="20" autocomplete="off">
+    </div>
+    <div class="auth-field">
+      <label>Пароль для входа (4 цифры)</label>
+      <input type="password" class="auth-input pin-auth" id="regPin" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="auth-field">
+      <label>Повтори пароль</label>
+      <input type="password" class="auth-input pin-auth" id="regPin2" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="auth-error" id="regError"></div>
+    <button class="btn" id="regBtn">Создать аккаунт</button>
+    <div class="auth-switch">Уже есть аккаунт? <a id="toLogin">Войти</a></div>
   </div>
 
-  <div class="tabs">
-    <button class="tab active" data-tab="earn">Заработок</button>
-    <button class="tab" data-tab="topup">Начислить</button>
-    <button class="tab" data-tab="withdraw">Списать</button>
+  <!-- ================= ЭКРАН ВХОДА ================= -->
+  <div class="auth-screen" id="loginScreen">
+    <div class="auth-logo">
+      <div class="big">А <span>Банк</span></div>
+      <div class="sub">ИГРОВОЙ БАНК</div>
+    </div>
+    <div class="auth-title">Вход в банк</div>
+    <div class="auth-subtitle" id="loginWelcome">Введи свой пароль из 4 цифр</div>
+
+    <div class="auth-field">
+      <label>Пароль (4 цифры)</label>
+      <input type="password" class="auth-input pin-auth" id="loginPin" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="auth-error" id="loginError"></div>
+    <button class="btn" id="loginBtn">Войти</button>
+    <div class="auth-switch">Нет аккаунта? <a id="toRegister">Зарегистрироваться</a></div>
   </div>
 
-  <div class="content">
+  <!-- ================= ОСНОВНОЙ ЭКРАН ================= -->
+  <div class="app-screen" id="appScreen">
 
-    <div class="panel active" id="panel-earn">
-      <div class="game-card">
-        <div class="game-title">🪙 Тапалка</div>
-        <div class="game-desc">Нажимай на монету и получай <b style="color:#00e676">+0,05 ₽</b> за каждое нажатие!</div>
-        <div class="tap-zone">
-          <div class="tap-coin" id="tapCoin">🪙</div>
-          <div class="tap-info">Заработано тапами: <b id="tapEarned">0,00 ₽</b><br>Тапов сделано: <b id="tapCount">0</b></div>
-        </div>
+    <div class="user-badge" id="userBadge">👤</div>
+
+    <div class="header">
+      <div class="logo">А <span>Банк</span></div>
+      <div class="tagline">ИГРОВОЙ БАНК</div>
+      <button class="logout-btn" id="logoutBtn" title="Выйти">⏻</button>
+      <button class="admin-btn" id="adminBtn" title="Панель доступа">+</button>
+    </div>
+
+    <div class="balance-card">
+      <div class="balance-label">Баланс клиента</div>
+      <div class="balance" id="balance">0,00 <small>₽</small></div>
+      <div class="status-row">
+        <span class="dot" id="lockDot"></span>
+        <span id="lockText">Управление заблокировано</span>
       </div>
     </div>
 
-    <div class="panel" id="panel-topup">
-      <div class="lock-note" id="topupLockNote">🔒 Начисление доступно только после ввода пароля</div>
-
-      <div class="game-card">
-        <div class="game-title">💰 Начислить деньги</div>
-        <div class="game-desc">Введи любую сумму и нажми «Начислить».</div>
-
-        <div class="amount-input-wrap">
-          <input type="number" class="amount-input" id="topupInput" placeholder="Сумма, ₽" min="0" step="0.01">
-          <button class="amount-apply" id="topupApply" disabled>Начислить</button>
-        </div>
-
-        <div class="quick-label">Быстрые суммы</div>
-        <div class="quick-grid">
-          <button class="quick-btn topup-quick" data-amount="10" disabled>+ 10 ₽</button>
-          <button class="quick-btn topup-quick" data-amount="50" disabled>+ 50 ₽</button>
-          <button class="quick-btn topup-quick" data-amount="100" disabled>+ 100 ₽</button>
-          <button class="quick-btn topup-quick" data-amount="500" disabled>+ 500 ₽</button>
-          <button class="quick-btn topup-quick" data-amount="1000" disabled>+ 1 000 ₽</button>
-          <button class="quick-btn topup-quick" data-amount="5000" disabled>+ 5 000 ₽</button>
-        </div>
-      </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="earn">Заработок</button>
+      <button class="tab" data-tab="topup">Начислить</button>
+      <button class="tab" data-tab="withdraw">Списать</button>
     </div>
 
-    <div class="panel" id="panel-withdraw">
-      <div class="lock-note" id="withdrawLockNote">🔒 Списание доступно только после ввода пароля</div>
+    <div class="content">
 
-      <div class="game-card">
-        <div class="game-title">💸 Списать деньги</div>
-        <div class="game-desc">Введи любую сумму и нажми «Списать».</div>
-
-        <div class="amount-input-wrap">
-          <input type="number" class="amount-input" id="withdrawInput" placeholder="Сумма, ₽" min="0" step="0.01">
-          <button class="amount-apply danger" id="withdrawApply" disabled>Списать</button>
-        </div>
-
-        <div class="quick-label">Быстрые суммы</div>
-        <div class="quick-grid">
-          <button class="quick-btn danger withdraw-quick" data-amount="10" disabled>− 10 ₽</button>
-          <button class="quick-btn danger withdraw-quick" data-amount="50" disabled>− 50 ₽</button>
-          <button class="quick-btn danger withdraw-quick" data-amount="100" disabled>− 100 ₽</button>
-          <button class="quick-btn danger withdraw-quick" data-amount="500" disabled>− 500 ₽</button>
-          <button class="quick-btn danger withdraw-quick" data-amount="1000" disabled>− 1 000 ₽</button>
-          <button class="quick-btn danger withdraw-quick" data-amount="5000" disabled>− 5 000 ₽</button>
+      <div class="panel active" id="panel-earn">
+        <div class="game-card">
+          <div class="game-title">🪙 Тапалка</div>
+          <div class="game-desc">Нажимай на монету и получай <b style="color:#00e676">+0,05 ₽</b> за каждое нажатие!</div>
+          <div class="tap-zone">
+            <div class="tap-coin" id="tapCoin">🪙</div>
+            <div class="tap-info">Заработано тапами: <b id="tapEarned">0,00 ₽</b><br>Тапов сделано: <b id="tapCount">0</b></div>
+          </div>
         </div>
       </div>
 
-      <div class="game-card">
-        <div class="game-title">🔄 Сброс</div>
-        <div class="game-desc">Обнулить баланс и статистику клиента.</div>
-        <button class="btn secondary" id="resetBtn" disabled>Сбросить всё</button>
+      <div class="panel" id="panel-topup">
+        <div class="lock-note" id="topupLockNote">🔒 Начисление доступно только после ввода админ-пароля</div>
+
+        <div class="game-card">
+          <div class="game-title">💰 Начислить деньги</div>
+          <div class="game-desc">Введи любую сумму и нажми «Начислить».</div>
+          <div class="amount-input-wrap">
+            <input type="number" class="amount-input" id="topupInput" placeholder="Сумма, ₽" min="0" step="0.01">
+            <button class="amount-apply" id="topupApply" disabled>Начислить</button>
+          </div>
+          <div class="quick-label">Быстрые суммы</div>
+          <div class="quick-grid">
+            <button class="quick-btn topup-quick" data-amount="10" disabled>+ 10 ₽</button>
+            <button class="quick-btn topup-quick" data-amount="50" disabled>+ 50 ₽</button>
+            <button class="quick-btn topup-quick" data-amount="100" disabled>+ 100 ₽</button>
+            <button class="quick-btn topup-quick" data-amount="500" disabled>+ 500 ₽</button>
+            <button class="quick-btn topup-quick" data-amount="1000" disabled>+ 1 000 ₽</button>
+            <button class="quick-btn topup-quick" data-amount="5000" disabled>+ 5 000 ₽</button>
+          </div>
+        </div>
       </div>
+
+      <div class="panel" id="panel-withdraw">
+        <div class="lock-note" id="withdrawLockNote">🔒 Списание доступно только после ввода админ-пароля</div>
+
+        <div class="game-card">
+          <div class="game-title">💸 Списать деньги</div>
+          <div class="game-desc">Введи любую сумму и нажми «Списать».</div>
+          <div class="amount-input-wrap">
+            <input type="number" class="amount-input" id="withdrawInput" placeholder="Сумма, ₽" min="0" step="0.01">
+            <button class="amount-apply danger" id="withdrawApply" disabled>Списать</button>
+          </div>
+          <div class="quick-label">Быстрые суммы</div>
+          <div class="quick-grid">
+            <button class="quick-btn danger withdraw-quick" data-amount="10" disabled>− 10 ₽</button>
+            <button class="quick-btn danger withdraw-quick" data-amount="50" disabled>− 50 ₽</button>
+            <button class="quick-btn danger withdraw-quick" data-amount="100" disabled>− 100 ₽</button>
+            <button class="quick-btn danger withdraw-quick" data-amount="500" disabled>− 500 ₽</button>
+            <button class="quick-btn danger withdraw-quick" data-amount="1000" disabled>− 1 000 ₽</button>
+            <button class="quick-btn danger withdraw-quick" data-amount="5000" disabled>− 5 000 ₽</button>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-title">🔄 Сброс</div>
+          <div class="game-desc">Обнулить баланс и статистику клиента.</div>
+          <button class="btn secondary" id="resetBtn" disabled>Сбросить всё</button>
+        </div>
+      </div>
+
     </div>
-
   </div>
 
+  <!-- Модалка админ-пароля -->
   <div class="modal-overlay" id="pinModal">
     <div class="modal">
-      <h3>🔐 Введите пароль</h3>
-      <p>Доступ к управлению средствами</p>
+      <h3>🔐 Админ-пароль</h3>
+      <p>Доступ к начислению и списанию средств</p>
       <input type="password" class="pin-input" id="pinInput" maxlength="8" inputmode="numeric" placeholder="••••" autocomplete="off">
       <div class="error-msg" id="errorMsg"></div>
       <div class="modal-btns">
@@ -354,31 +525,20 @@
 
 <script>
 // =====================================================
-//  🔑 ПАРОЛЬ АДМИНИСТРАТОРА
+//  🔑 АДМИН-ПАРОЛЬ (для начисления/списания)
 // =====================================================
 const ADMIN_PIN = "5167";
 // =====================================================
 
 const TAP_REWARD = 0.05;
-
-const state = {
-  balance: 0,
-  unlocked: false,
-  tapEarned: 0,
-  tapCount: 0
-};
+const USERS_KEY = "a_bank_users_v1";      // список пользователей (имя + пароль)
+const SESSION_KEY = "a_bank_session_v1";  // кто сейчас вошёл
+const SAVE_PREFIX = "a_bank_save_";       // префикс для сохранений баланса
 
 const $ = id => document.getElementById(id);
-const balanceEl = $("balance");
-const lockDot = $("lockDot");
-const lockText = $("lockText");
-const adminBtn = $("adminBtn");
-const pinModal = $("pinModal");
-const pinInput = $("pinInput");
-const errorMsg = $("errorMsg");
 const toast = $("toast");
-const phoneEl = document.querySelector(".phone");
 
+// ---------- Утилиты ----------
 function showToast(msg, isError = false) {
   toast.textContent = msg;
   toast.className = "toast show" + (isError ? " error" : "");
@@ -390,31 +550,211 @@ function formatMoney(v) {
   return v.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+function shake(el) {
+  el.classList.add("error");
+  setTimeout(() => el.classList.remove("error"), 400);
+}
+
+// ---------- Пользователи ----------
+function loadUsers() {
+  try {
+    return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+  } catch { return []; }
+}
+
+function saveUsers(users) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+
+function findUser(name) {
+  return loadUsers().find(u => u.name.toLowerCase() === name.toLowerCase());
+}
+
+// ---------- Сохранение игры ----------
+function loadGame(username) {
+  try {
+    const raw = localStorage.getItem(SAVE_PREFIX + username.toLowerCase());
+    if (raw) {
+      const s = JSON.parse(raw);
+      return {
+        balance: Number(s.balance) || 0,
+        tapEarned: Number(s.tapEarned) || 0,
+        tapCount: Number(s.tapCount) || 0
+      };
+    }
+  } catch {}
+  return { balance: 0, tapEarned: 0, tapCount: 0 };
+}
+
+function saveGame() {
+  if (!state.username) return;
+  localStorage.setItem(SAVE_PREFIX + state.username.toLowerCase(), JSON.stringify({
+    balance: state.balance,
+    tapEarned: state.tapEarned,
+    tapCount: state.tapCount
+  }));
+}
+
+// ---------- Состояние ----------
+const state = {
+  username: "",
+  balance: 0,
+  unlocked: false,
+  tapEarned: 0,
+  tapCount: 0
+};
+
+// =====================================================
+//  ЭКРАНЫ
+// =====================================================
+function showRegister() {
+  $("registerScreen").classList.add("show");
+  $("loginScreen").classList.remove("show");
+  $("appScreen").classList.remove("show");
+  $("regName").value = "";
+  $("regPin").value = "";
+  $("regPin2").value = "";
+  $("regError").textContent = "";
+}
+
+function showLogin() {
+  const users = loadUsers();
+  if (users.length === 0) return showRegister();
+  $("registerScreen").classList.remove("show");
+  $("loginScreen").classList.add("show");
+  $("appScreen").classList.remove("show");
+  $("loginPin").value = "";
+  $("loginError").textContent = "";
+  $("loginWelcome").textContent = `С возвращением, ${users[0].name}! Введи свой пароль из 4 цифр`;
+  setTimeout(() => $("loginPin").focus(), 100);
+}
+
+function showApp() {
+  $("registerScreen").classList.remove("show");
+  $("loginScreen").classList.remove("show");
+  $("appScreen").classList.add("show");
+  $("userBadge").textContent = "👤 " + state.username;
+  refresh();
+}
+
+// =====================================================
+//  РЕГИСТРАЦИЯ
+// =====================================================
+$("regBtn").addEventListener("click", () => {
+  const name = $("regName").value.trim();
+  const pin = $("regPin").value.trim();
+  const pin2 = $("regPin2").value.trim();
+  const err = $("regError");
+
+  if (name.length < 2) {
+    err.textContent = "Имя должно быть не короче 2 символов";
+    return shake($("regName"));
+  }
+  if (findUser(name)) {
+    err.textContent = "Такое имя уже занято. Выбери другое.";
+    return shake($("regName"));
+  }
+  if (!/^\d{4}$/.test(pin)) {
+    err.textContent = "Пароль должен состоять ровно из 4 цифр";
+    return shake($("regPin"));
+  }
+  if (pin !== pin2) {
+    err.textContent = "Пароли не совпадают";
+    return shake($("regPin2"));
+  }
+  if (pin === ADMIN_PIN) {
+    err.textContent = "Этот пароль занят. Придумай другой (не как у админа).";
+    return shake($("regPin"));
+  }
+
+  const users = loadUsers();
+  users.push({ name, pin });
+  saveUsers(users);
+
+  state.username = name;
+  const g = loadGame(name);
+  state.balance = g.balance;
+  state.tapEarned = g.tapEarned;
+  state.tapCount = g.tapCount;
+  state.unlocked = false;
+
+  localStorage.setItem(SESSION_KEY, name);
+  err.textContent = "";
+  showToast("🎉 Аккаунт создан!");
+  showApp();
+});
+
+// =====================================================
+//  ВХОД
+// =====================================================
+$("loginBtn").addEventListener("click", () => {
+  const pin = $("loginPin").value.trim();
+  const err = $("loginError");
+  const users = loadUsers();
+
+  // находим пользователя, который последним входил (или первого)
+  const sessionName = localStorage.getItem(SESSION_KEY);
+  let user = sessionName ? findUser(sessionName) : null;
+  if (!user) user = users[0];
+
+  if (!user) return showRegister();
+
+  if (!/^\d{4}$/.test(pin)) {
+    err.textContent = "Пароль — 4 цифры";
+    return shake($("loginPin"));
+  }
+  if (pin !== user.pin) {
+    err.textContent = "Неверный пароль";
+    return shake($("loginPin"));
+  }
+
+  state.username = user.name;
+  const g = loadGame(user.name);
+  state.balance = g.balance;
+  state.tapEarned = g.tapEarned;
+  state.tapCount = g.tapCount;
+  state.unlocked = false;
+
+  localStorage.setItem(SESSION_KEY, user.name);
+  err.textContent = "";
+  showToast("✅ Добро пожаловать!");
+  showApp();
+});
+
+$("loginPin").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
+$("regPin2").addEventListener("keydown", e => { if (e.key === "Enter") $("regBtn").click(); });
+
+$("toLogin").addEventListener("click", showLogin);
+$("toRegister").addEventListener("click", showRegister);
+
+// =====================================================
+//  ОСНОВНОЙ ЭКРАН
+// =====================================================
 function updateBalance() {
-  balanceEl.innerHTML = formatMoney(state.balance) + " <small>₽</small>";
+  $("balance").innerHTML = formatMoney(state.balance) + " <small>₽</small>";
 }
 
 function updateLockUI() {
   const lockNotes = [$("topupLockNote"), $("withdrawLockNote")];
 
   if (state.unlocked) {
-    lockDot.classList.add("on");
-    lockText.textContent = "Управление разблокировано";
-    adminBtn.classList.add("unlocked");
-    adminBtn.textContent = "✓";
+    $("lockDot").classList.add("on");
+    $("lockText").textContent = "Управление разблокировано";
+    $("adminBtn").classList.add("unlocked");
+    $("adminBtn").textContent = "✓";
     lockNotes.forEach(n => {
       n.classList.add("unlocked");
-      n.textContent = "✅ Пароль введён — управление открыто";
+      n.textContent = "✅ Админ-пароль введён — управление открыто";
     });
   } else {
-    lockDot.classList.remove("on");
-    lockText.textContent = "Управление заблокировано";
-    adminBtn.classList.remove("unlocked");
-    adminBtn.textContent = "+";
+    $("lockDot").classList.remove("on");
+    $("lockText").textContent = "Управление заблокировано";
+    $("adminBtn").classList.remove("unlocked");
+    $("adminBtn").textContent = "+";
     lockNotes[0].classList.remove("unlocked");
-    lockNotes[0].textContent = "🔒 Начисление доступно только после ввода пароля";
+    lockNotes[0].textContent = "🔒 Начисление доступно только после ввода админ-пароля";
     lockNotes[1].classList.remove("unlocked");
-    lockNotes[1].textContent = "🔒 Списание доступно только после ввода пароля";
+    lockNotes[1].textContent = "🔒 Списание доступно только после ввода админ-пароля";
   }
 
   document.querySelectorAll(".topup-quick, .withdraw-quick, .amount-apply").forEach(b => b.disabled = !state.unlocked);
@@ -430,8 +770,18 @@ function refresh() {
   updateBalance();
   updateLockUI();
   updateTapStats();
+  saveGame();
 }
 
+// ---------- Выход ----------
+$("logoutBtn").addEventListener("click", () => {
+  saveGame();
+  state.unlocked = false;
+  localStorage.removeItem(SESSION_KEY);
+  showLogin();
+});
+
+// ---------- Модалка админ-пароля ----------
 function openPinModal() {
   if (state.unlocked) {
     state.unlocked = false;
@@ -439,36 +789,31 @@ function openPinModal() {
     showToast("Управление закрыто");
     return;
   }
-  pinInput.value = "";
-  errorMsg.textContent = "";
-  pinInput.classList.remove("error");
-  pinModal.classList.add("show");
-  setTimeout(() => pinInput.focus(), 100);
+  $("pinInput").value = "";
+  $("errorMsg").textContent = "";
+  $("pinModal").classList.add("show");
+  setTimeout(() => $("pinInput").focus(), 100);
 }
 
-function closePinModal() { pinModal.classList.remove("show"); }
-
-function submitPin() {
-  const val = pinInput.value.trim();
+$("adminBtn").addEventListener("click", openPinModal);
+$("cancelPin").addEventListener("click", () => $("pinModal").classList.remove("show"));
+$("submitPin").addEventListener("click", () => {
+  const val = $("pinInput").value.trim();
   if (val === ADMIN_PIN) {
     state.unlocked = true;
-    closePinModal();
+    $("pinModal").classList.remove("show");
     refresh();
-    showToast("✅ Пароль верный! Управление открыто");
+    showToast("✅ Админ-пароль верный!");
   } else {
-    pinInput.classList.add("error");
-    errorMsg.textContent = "Неверный пароль. Попробуйте снова.";
-    pinInput.value = "";
-    setTimeout(() => pinInput.classList.remove("error"), 400);
+    shake($("pinInput"));
+    $("errorMsg").textContent = "Неверный админ-пароль";
+    $("pinInput").value = "";
   }
-}
+});
+$("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") $("submitPin").click(); });
+$("pinModal").addEventListener("click", e => { if (e.target === $("pinModal")) $("pinModal").classList.remove("show"); });
 
-adminBtn.addEventListener("click", openPinModal);
-$("cancelPin").addEventListener("click", closePinModal);
-$("submitPin").addEventListener("click", submitPin);
-pinInput.addEventListener("keydown", e => { if (e.key === "Enter") submitPin(); });
-pinModal.addEventListener("click", e => { if (e.target === pinModal) closePinModal(); });
-
+// ---------- Табы ----------
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
@@ -480,7 +825,7 @@ document.querySelectorAll(".tab").forEach(tab => {
 
 // ---------- Начисление ----------
 function doTopup(amount) {
-  if (!state.unlocked) return showToast("Сначала введите пароль", true);
+  if (!state.unlocked) return showToast("Сначала введите админ-пароль", true);
   if (!amount || amount <= 0) return showToast("Введите сумму больше нуля", true);
   state.balance += amount;
   refresh();
@@ -488,22 +833,17 @@ function doTopup(amount) {
 }
 
 $("topupApply").addEventListener("click", () => {
-  const val = parseFloat($("topupInput").value);
-  doTopup(val);
+  doTopup(parseFloat($("topupInput").value));
   $("topupInput").value = "";
 });
-
-$("topupInput").addEventListener("keydown", e => {
-  if (e.key === "Enter") $("topupApply").click();
-});
-
+$("topupInput").addEventListener("keydown", e => { if (e.key === "Enter") $("topupApply").click(); });
 document.querySelectorAll(".topup-quick").forEach(btn => {
   btn.addEventListener("click", () => doTopup(Number(btn.dataset.amount)));
 });
 
 // ---------- Списание ----------
 function doWithdraw(amount) {
-  if (!state.unlocked) return showToast("Сначала введите пароль", true);
+  if (!state.unlocked) return showToast("Сначала введите админ-пароль", true);
   if (!amount || amount <= 0) return showToast("Введите сумму больше нуля", true);
   if (state.balance < amount) return showToast("Недостаточно средств на балансе", true);
   state.balance -= amount;
@@ -512,22 +852,17 @@ function doWithdraw(amount) {
 }
 
 $("withdrawApply").addEventListener("click", () => {
-  const val = parseFloat($("withdrawInput").value);
-  doWithdraw(val);
+  doWithdraw(parseFloat($("withdrawInput").value));
   $("withdrawInput").value = "";
 });
-
-$("withdrawInput").addEventListener("keydown", e => {
-  if (e.key === "Enter") $("withdrawApply").click();
-});
-
+$("withdrawInput").addEventListener("keydown", e => { if (e.key === "Enter") $("withdrawApply").click(); });
 document.querySelectorAll(".withdraw-quick").forEach(btn => {
   btn.addEventListener("click", () => doWithdraw(Number(btn.dataset.amount)));
 });
 
 // ---------- Сброс ----------
 $("resetBtn").addEventListener("click", () => {
-  if (!state.unlocked) return showToast("Сначала введите пароль", true);
+  if (!state.unlocked) return showToast("Сначала введите админ-пароль", true);
   state.balance = 0;
   state.tapEarned = 0;
   state.tapCount = 0;
@@ -551,20 +886,36 @@ function doTap() {
   fly.className = "plus-fly";
   fly.textContent = "+5 коп.";
   const rect = tapCoin.getBoundingClientRect();
-  const phoneRect = phoneEl.getBoundingClientRect();
+  const phoneRect = document.querySelector(".phone").getBoundingClientRect();
   fly.style.left = (rect.left - phoneRect.left + rect.width / 2 - 30) + "px";
   fly.style.top = (rect.top - phoneRect.top + rect.height / 2 - 20) + "px";
-  phoneEl.appendChild(fly);
+  document.querySelector(".phone").appendChild(fly);
   setTimeout(() => fly.remove(), 800);
 
   updateBalance();
   updateTapStats();
+  saveGame();
 }
 
 tapCoin.addEventListener("click", doTap);
 tapCoin.addEventListener("touchstart", e => { e.preventDefault(); doTap(); }, { passive: false });
 
-refresh();
+// =====================================================
+//  СТАРТ
+// =====================================================
+(function init() {
+  const users = loadUsers();
+  const sessionName = localStorage.getItem(SESSION_KEY);
+
+  if (users.length === 0) {
+    showRegister();          // первый запуск — регистрация
+  } else if (sessionName && findUser(sessionName)) {
+    // был вход — просим ввести пароль заново
+    showLogin();
+  } else {
+    showLogin();
+  }
+})();
 </script>
 </body>
 </html>
