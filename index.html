@@ -29,7 +29,6 @@
     min-height: 620px;
   }
 
-  /* ===== ЭКРАН ВХОДА ===== */
   .auth-screen {
     display: none;
     flex-direction: column;
@@ -75,7 +74,6 @@
     z-index: 5; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
 
-  /* ===== ОСНОВНОЙ ЭКРАН ===== */
   .app-screen { display: none; }
   .app-screen.show { display: block; }
 
@@ -170,6 +168,7 @@
   }
   .tap-coin:active { transform: scale(0.92); }
   .tap-coin.pop { animation: pop .15s; }
+  .tap-coin.disabled { filter: grayscale(0.8) brightness(0.6); cursor: not-allowed; }
   @keyframes pop { 0%{transform:scale(1);} 50%{transform:scale(1.08);} 100%{transform:scale(1);} }
 
   .tap-info { margin-top: 14px; font-size: 13px; color: #8a99ad; text-align: center; }
@@ -204,7 +203,6 @@
   .quick-btn:disabled { opacity: .35; cursor: not-allowed; }
   .quick-btn.danger:hover:not(:disabled) { border-color: #ff5252; color: #ff5252; }
 
-  /* Магазин */
   .shop-item {
     display: flex; align-items: center; gap: 12px;
     background: #0c1116; border: 1px solid #2a3441; border-radius: 12px;
@@ -225,7 +223,6 @@
   .shop-buy:active:not(:disabled) { transform: scale(0.96); }
   .shop-buy:disabled { opacity: .35; cursor: not-allowed; filter: grayscale(1); }
 
-  /* Панель выбора количества людей */
   .people-selector {
     display: flex; align-items: center; justify-content: center; gap: 12px;
     background: #0c1116; border: 1px solid #2a3441; border-radius: 12px;
@@ -245,7 +242,6 @@
     font-size: 22px; font-weight: 800; color: #fff; min-width: 32px; text-align: center;
   }
 
-  /* Статус сытости */
   .food-status {
     background: rgba(0,230,118,.1); border: 1px solid rgba(0,230,118,.3);
     color: #69f0ae; font-size: 12px; padding: 10px 12px; border-radius: 10px;
@@ -395,10 +391,10 @@
 
       <!-- ЗАРАБОТОК -->
       <div class="panel active" id="panel-earn">
-        <div class="food-status" id="foodStatus">🍽️ Вы сыты</div>
+        <div class="food-status" id="foodStatus">😋 Вы голодны — можно зарабатывать!</div>
         <div class="game-card">
           <div class="game-title">🪙 Тапалка</div>
-          <div class="game-desc">Нажимай на монету и получай <b style="color:#00e676">+0,05 ₽</b> за каждое нажатие!</div>
+          <div class="game-desc">Зарабатывать можно только когда <b style="color:#ff8a80">голоден</b>. Поел — отдыхай!</div>
           <div class="tap-zone">
             <div class="tap-coin" id="tapCoin">🪙</div>
             <div class="tap-info">Заработано тапами: <b id="tapEarned">0,00 ₽</b><br>Тапов сделано: <b id="tapCount">0</b></div>
@@ -540,7 +536,6 @@ function shake(el) {
   setTimeout(() => el.classList.remove("error"), 400);
 }
 
-// ---------- Пользователи ----------
 function loadUsers() {
   try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
   catch { return []; }
@@ -548,7 +543,6 @@ function loadUsers() {
 function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
 function findUser(name) { return loadUsers().find(u => u.name.toLowerCase() === name.toLowerCase()); }
 
-// ---------- Сохранение ----------
 function loadGame(username) {
   try {
     const raw = localStorage.getItem(SAVE_PREFIX + username.toLowerCase());
@@ -558,13 +552,13 @@ function loadGame(username) {
         balance: Number(s.balance) || 0,
         tapEarned: Number(s.tapEarned) || 0,
         tapCount: Number(s.tapCount) || 0,
-        hungry: !!s.hungry,
+        hungry: s.hungry !== undefined ? !!s.hungry : true, // по умолчанию голоден
         nextHungerAt: Number(s.nextHungerAt) || 0,
         dependents: Math.max(1, Number(s.dependents) || 1)
       };
     }
   } catch {}
-  return { balance: 0, tapEarned: 0, tapCount: 0, hungry: false, nextHungerAt: 0, dependents: 1 };
+  return { balance: 0, tapEarned: 0, tapCount: 0, hungry: true, nextHungerAt: 0, dependents: 1 };
 }
 
 function saveGame() {
@@ -579,17 +573,16 @@ function saveGame() {
   }));
 }
 
-// ---------- Состояние ----------
 const state = {
   username: "",
   balance: 0,
   unlocked: false,
   tapEarned: 0,
   tapCount: 0,
-  hungry: false,
+  hungry: true,       // голоден = можно зарабатывать
   nextHungerAt: 0,
-  dependents: 1,       // сколько людей кормим (включая себя)
-  buyFor: 1            // выбранное количество при покупке
+  dependents: 1,
+  buyFor: 1
 };
 
 let hungerTimer = null;
@@ -652,10 +645,8 @@ $("regBtn").addEventListener("click", () => {
   const g = loadGame(name);
   Object.assign(state, {
     balance: g.balance, tapEarned: g.tapEarned, tapCount: g.tapCount,
-    hungry: g.hungry, nextHungerAt: g.nextHungerAt, dependents: g.dependents, unlocked: false
+    hungry: true, nextHungerAt: 0, dependents: g.dependents, unlocked: false
   });
-
-  if (!state.nextHungerAt) state.nextHungerAt = Date.now() + HUNGER_INTERVAL_MS;
 
   localStorage.setItem(SESSION_KEY, name);
   err.textContent = "";
@@ -684,7 +675,6 @@ $("loginBtn").addEventListener("click", () => {
     balance: g.balance, tapEarned: g.tapEarned, tapCount: g.tapCount,
     hungry: g.hungry, nextHungerAt: g.nextHungerAt, dependents: g.dependents, unlocked: false
   });
-  if (!state.nextHungerAt) state.nextHungerAt = Date.now() + HUNGER_INTERVAL_MS;
 
   localStorage.setItem(SESSION_KEY, user.name);
   err.textContent = "";
@@ -735,22 +725,33 @@ function updateTapStats() {
   $("tapCount").textContent = state.tapCount;
 }
 
+// 🆕 Обновление статуса и внешнего вида тапалки
 function updateFoodStatus() {
   const el = $("foodStatus");
+  const coin = $("tapCoin");
   if (!el) return;
+
   if (state.hungry) {
-    el.className = "food-status hungry";
-    el.textContent = `🍽️ Вы голодны${state.dependents > 1 ? " (и " + (state.dependents - 1) + " чел. на попечении)" : ""}! Купите еду`;
-  } else {
+    // Голоден = можно зарабатывать
     el.className = "food-status";
-    el.textContent = `🍽️ Вы сыты${state.dependents > 1 ? " (кормите " + state.dependents + " чел.)" : ""}`;
+    el.textContent = state.dependents > 1
+      ? `😋 Вы голодны (${state.dependents} чел.) — можно зарабатывать!`
+      : "😋 Вы голодны — можно зарабатывать!";
+    coin.classList.remove("disabled");
+  } else {
+    // Сыт = нельзя зарабатывать
+    el.className = "food-status hungry";
+    el.textContent = state.dependents > 1
+      ? `🍽️ Вы сыты (${state.dependents} чел.) — заработок недоступен`
+      : "🍽️ Вы сыты — заработок недоступен. Проголодайтесь!";
+    coin.classList.add("disabled");
   }
 }
 
 function updatePeopleSelector() {
   $("peopleCount").textContent = state.buyFor;
   $("peopleMinus").disabled = state.buyFor <= 1;
-  $("peoplePlus").disabled = state.buyFor >= 20; // максимум 20
+  $("peoplePlus").disabled = state.buyFor >= 20;
 }
 
 function refresh() {
@@ -765,52 +766,52 @@ function refresh() {
 }
 
 // =====================================================
-//  ГОЛОД
+//  ГОЛОД / СЫТОСТЬ
 // =====================================================
 function showHungerPopup() {
   const p = $("hungerPopup");
   const extra = state.dependents > 1 ? ` (${state.dependents} чел.)` : "";
-  p.textContent = `🍽️ Вы голодны${extra}! Купите еду в магазине`;
+  p.textContent = `😋 Вы снова голодны${extra}! Можно зарабатывать!`;
   p.classList.add("show");
   setTimeout(() => p.classList.remove("show"), 4000);
 }
 
+// Человек проголодался — теперь МОЖНО зарабатывать
 function becomeHungry() {
   state.hungry = true;
   state.nextHungerAt = 0;
   updateFoodStatus();
-  renderShop();
   saveGame();
   showHungerPopup();
-  showToast("🍽️ Вы голодны! Купите еду", true);
+  showToast("😋 Вы голодны — можно зарабатывать!", false);
 }
 
-function scheduleHunger() {
+// Человек поел — теперь НЕЛЬЗЯ зарабатывать, ждём, пока проголодается
+function scheduleHungerAfterEating(minutes) {
   clearTimeout(hungerTimer);
-  if (state.hungry) return;
-  const now = Date.now();
-  if (!state.nextHungerAt || state.nextHungerAt <= now) {
-    becomeHungry();
-    return;
-  }
-  const wait = state.nextHungerAt - now;
+  const wait = minutes * 60 * 1000;
+  state.nextHungerAt = Date.now() + wait;
+  saveGame();
+
   hungerTimer = setTimeout(() => {
-    if (!state.hungry && Date.now() >= state.nextHungerAt) {
-      becomeHungry();
-    }
+    becomeHungry();
   }, wait);
 }
 
 function startHungerTimer() {
+  // если сейчас голоден — таймер не нужен, можно зарабатывать
   if (state.hungry) {
     updateFoodStatus();
-    renderShop();
-  } else {
-    if (state.nextHungerAt && Date.now() >= state.nextHungerAt) {
-      becomeHungry();
-    } else {
-      scheduleHunger();
-    }
+    return;
+  }
+  // если сыт — проверяем, не пора ли уже проголодаться
+  const now = Date.now();
+  if (state.nextHungerAt && state.nextHungerAt <= now) {
+    becomeHungry();
+  } else if (state.nextHungerAt) {
+    const wait = state.nextHungerAt - now;
+    clearTimeout(hungerTimer);
+    hungerTimer = setTimeout(() => becomeHungry(), wait);
   }
 }
 
@@ -829,7 +830,7 @@ function renderShop() {
       <div class="shop-emoji">${food.emoji}</div>
       <div class="shop-info">
         <div class="shop-name">${food.name}</div>
-        <div class="shop-effect">${food.minutes} мин • ${state.buyFor} чел.</div>
+        <div class="shop-effect">${food.minutes} мин сытости • ${state.buyFor} чел.</div>
       </div>
       <button class="shop-buy" data-id="${food.id}">${formatMoney(totalPrice)} ₽</button>
     `;
@@ -861,20 +862,16 @@ function buyFood(id) {
     return;
   }
   state.balance -= total;
-  // запоминаем количество людей, на которых куплено
   state.dependents = state.buyFor;
-  state.hungry = false;
-  state.nextHungerAt = Date.now() + food.minutes * 60 * 1000;
+  state.hungry = false; // теперь сыт — зарабатывать нельзя
   updateBalance();
   updateFoodStatus();
   updateDependentsBadge();
   updateShopButtons();
-  saveGame();
-  scheduleHunger();
-  showToast(`✅ Куплено на ${state.buyFor} чел. (${formatMoney(total)} ₽). Сытость: ${food.minutes} мин`);
+  scheduleHungerAfterEating(food.minutes);
+  showToast(`✅ Поели на ${state.buyFor} чел. Сытость: ${food.minutes} мин. Заработок недоступен`);
 }
 
-// Кнопки выбора количества людей
 $("peopleMinus").addEventListener("click", () => {
   if (state.buyFor > 1) {
     state.buyFor--;
@@ -979,18 +976,23 @@ $("resetBtn").addEventListener("click", () => {
   state.balance = 0;
   state.tapEarned = 0;
   state.tapCount = 0;
-  state.hungry = false;
-  state.nextHungerAt = Date.now() + HUNGER_INTERVAL_MS;
+  state.hungry = true;
+  state.nextHungerAt = 0;
   state.dependents = 1;
   state.buyFor = 1;
   clearTimeout(hungerTimer);
   refresh();
-  scheduleHunger();
   showToast("🔄 Всё сброшено");
 });
 
 const tapCoin = $("tapCoin");
 function doTap() {
+  // 🆕 Нельзя зарабатывать, если сыт
+  if (!state.hungry) {
+    showToast("🍽️ Вы сыты — заработок недоступен. Проголодайтесь!", true);
+    return;
+  }
+
   state.balance += TAP_REWARD;
   state.tapEarned += TAP_REWARD;
   state.tapCount++;
