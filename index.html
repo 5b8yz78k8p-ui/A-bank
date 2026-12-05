@@ -40,117 +40,39 @@
   }
   .auth-screen.show { display: flex; }
 
-  .auth-logo {
-    text-align: center;
-    margin-bottom: 32px;
-  }
-  .auth-logo .big {
-    font-size: 42px;
-    font-weight: 800;
-    color: #fff;
-    letter-spacing: 1px;
-  }
-  .auth-logo .big span {
-    background: #00e676;
-    color: #06281a;
-    padding: 2px 12px;
-    border-radius: 12px;
-  }
-  .auth-logo .sub {
-    font-size: 12px;
-    color: #8a99ad;
-    letter-spacing: 2px;
-    margin-top: 6px;
-    font-weight: 600;
-  }
+  .auth-logo { text-align: center; margin-bottom: 32px; }
+  .auth-logo .big { font-size: 42px; font-weight: 800; color: #fff; letter-spacing: 1px; }
+  .auth-logo .big span { background: #00e676; color: #06281a; padding: 2px 12px; border-radius: 12px; }
+  .auth-logo .sub { font-size: 12px; color: #8a99ad; letter-spacing: 2px; margin-top: 6px; font-weight: 600; }
 
-  .auth-title {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    text-align: center;
-  }
-  .auth-subtitle {
-    font-size: 13px;
-    color: #8a99ad;
-    text-align: center;
-    margin-bottom: 24px;
-    line-height: 1.4;
-  }
+  .auth-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; text-align: center; }
+  .auth-subtitle { font-size: 13px; color: #8a99ad; text-align: center; margin-bottom: 24px; line-height: 1.4; }
 
-  .auth-field {
-    margin-bottom: 14px;
-  }
+  .auth-field { margin-bottom: 14px; }
   .auth-field label {
-    display: block;
-    font-size: 12px;
-    color: #8a99ad;
-    margin-bottom: 6px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    display: block; font-size: 12px; color: #8a99ad; margin-bottom: 6px;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
   }
   .auth-input {
-    width: 100%;
-    padding: 14px 16px;
-    font-size: 16px;
-    font-weight: 600;
-    background: #0c1116;
-    border: 2px solid #2a3441;
-    border-radius: 12px;
-    color: #fff;
-    outline: none;
-    transition: .2s;
+    width: 100%; padding: 14px 16px; font-size: 16px; font-weight: 600;
+    background: #0c1116; border: 2px solid #2a3441; border-radius: 12px;
+    color: #fff; outline: none; transition: .2s;
   }
   .auth-input:focus { border-color: #00e676; }
   .auth-input.error { border-color: #ff5252; animation: shake .3s; }
   .auth-input::placeholder { color: #4a5568; font-weight: 500; }
 
-  .pin-auth {
-    text-align: center;
-    letter-spacing: 16px;
-    font-size: 24px;
-    font-weight: 800;
-    padding-left: 24px;
-  }
+  .pin-auth { text-align: center; letter-spacing: 16px; font-size: 24px; font-weight: 800; padding-left: 24px; }
 
-  .auth-error {
-    color: #ff5252;
-    font-size: 12px;
-    min-height: 16px;
-    margin-bottom: 10px;
-    text-align: center;
-  }
-
-  .auth-switch {
-    text-align: center;
-    font-size: 13px;
-    color: #8a99ad;
-    margin-top: 16px;
-  }
-  .auth-switch a {
-    color: #00e676;
-    cursor: pointer;
-    font-weight: 700;
-    text-decoration: none;
-  }
+  .auth-error { color: #ff5252; font-size: 12px; min-height: 16px; margin-bottom: 10px; text-align: center; }
+  .auth-switch { text-align: center; font-size: 13px; color: #8a99ad; margin-top: 16px; }
+  .auth-switch a { color: #00e676; cursor: pointer; font-weight: 700; text-decoration: none; }
   .auth-switch a:hover { text-decoration: underline; }
 
   .user-badge {
-    position: absolute;
-    top: 18px;
-    left: 18px;
-    background: rgba(6,40,26,0.85);
-    color: #00e676;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-    z-index: 5;
-    max-width: 180px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    position: absolute; top: 18px; left: 18px; background: rgba(6,40,26,0.85);
+    color: #00e676; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    z-index: 5; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
 
   /* ===== ОСНОВНОЙ ЭКРАН ===== */
@@ -167,71 +89,43 @@
   .tagline { font-size: 11px; color: #06281a; opacity: 0.75; margin-top: 2px; font-weight: 600; }
 
   .admin-btn {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 2px solid rgba(6,40,26,0.3);
-    background: rgba(6,40,26,0.85);
-    color: #00e676;
-    font-size: 24px;
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-    transition: .15s;
+    position: absolute; top: 18px; right: 18px; width: 40px; height: 40px;
+    border-radius: 50%; border: 2px solid rgba(6,40,26,0.3); background: rgba(6,40,26,0.85);
+    color: #00e676; font-size: 24px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; line-height: 1; transition: .15s;
   }
   .admin-btn:hover { background: #06281a; transform: scale(1.05); }
-  .admin-btn.unlocked {
-    background: #00e676;
-    color: #06281a;
-    box-shadow: 0 0 16px rgba(0,230,118,.7);
-  }
+  .admin-btn.unlocked { background: #00e676; color: #06281a; box-shadow: 0 0 16px rgba(0,230,118,.7); }
 
   .logout-btn {
-    position: absolute;
-    top: 18px;
-    right: 66px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 2px solid rgba(6,40,26,0.3);
-    background: rgba(6,40,26,0.85);
-    color: #ff8a80;
-    font-size: 16px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: .15s;
+    position: absolute; top: 18px; right: 66px; width: 40px; height: 40px;
+    border-radius: 50%; border: 2px solid rgba(6,40,26,0.3); background: rgba(6,40,26,0.85);
+    color: #ff8a80; font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: .15s;
   }
   .logout-btn:hover { background: #06281a; }
 
   .balance-card {
-    margin: -30px 16px 0;
-    background: #1a2330;
-    border-radius: 20px;
-    padding: 18px 20px;
-    border: 1px solid #2a3441;
-    position: relative;
-    z-index: 2;
+    margin: -30px 16px 0; background: #1a2330; border-radius: 20px; padding: 18px 20px;
+    border: 1px solid #2a3441; position: relative; z-index: 2;
   }
   .balance-label { font-size: 12px; color: #8a99ad; text-transform: uppercase; letter-spacing: 1px; }
   .balance { font-size: 34px; font-weight: 800; color: #00e676; margin: 4px 0; }
   .balance small { font-size: 16px; color: #8a99ad; font-weight: 500; }
-  .status-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: #8a99ad; }
+  .status-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: #8a99ad; flex-wrap: wrap; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5252; }
   .dot.on { background: #00e676; box-shadow: 0 0 8px #00e676; }
+  .dependents-badge {
+    margin-left: auto; background: rgba(0,230,118,.15); color: #00e676;
+    padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700;
+    border: 1px solid rgba(0,230,118,.3);
+  }
 
-  .tabs { display: flex; padding: 16px 16px 0; gap: 6px; }
+  .tabs { display: flex; padding: 16px 16px 0; gap: 4px; overflow-x: auto; }
   .tab {
-    flex: 1; padding: 10px 4px; text-align: center; font-size: 12px; font-weight: 600;
+    flex: 1; min-width: 70px; padding: 10px 4px; text-align: center; font-size: 12px; font-weight: 600;
     color: #8a99ad; background: transparent; border: none; cursor: pointer;
-    border-bottom: 2px solid transparent; transition: .2s;
+    border-bottom: 2px solid transparent; transition: .2s; white-space: nowrap;
   }
   .tab.active { color: #00e676; border-bottom-color: #00e676; }
 
@@ -259,14 +153,9 @@
   .btn.danger { background: linear-gradient(90deg, #ff5252, #ff1744); color: #fff; }
 
   .lock-note {
-    background: rgba(255,82,82,.1);
-    border: 1px solid rgba(255,82,82,.3);
-    color: #ff8a80;
-    font-size: 12px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    text-align: center;
+    background: rgba(255,82,82,.1); border: 1px solid rgba(255,82,82,.3);
+    color: #ff8a80; font-size: 12px; padding: 10px 12px; border-radius: 10px;
+    margin-bottom: 12px; text-align: center;
   }
   .lock-note.unlocked { background: rgba(0,230,118,.1); border-color: rgba(0,230,118,.3); color: #69f0ae; }
 
@@ -277,8 +166,7 @@
     border: 6px solid #ffb300;
     box-shadow: 0 10px 30px rgba(255,193,7,.4), inset 0 -8px 20px rgba(0,0,0,.2);
     display: flex; align-items: center; justify-content: center; font-size: 80px;
-    cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
-    transition: transform .08s;
+    cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform .08s;
   }
   .tap-coin:active { transform: scale(0.92); }
   .tap-coin.pop { animation: pop .15s; }
@@ -315,6 +203,59 @@
   .quick-btn:hover:not(:disabled) { border-color: #00e676; color: #00e676; }
   .quick-btn:disabled { opacity: .35; cursor: not-allowed; }
   .quick-btn.danger:hover:not(:disabled) { border-color: #ff5252; color: #ff5252; }
+
+  /* Магазин */
+  .shop-item {
+    display: flex; align-items: center; gap: 12px;
+    background: #0c1116; border: 1px solid #2a3441; border-radius: 12px;
+    padding: 12px; margin-bottom: 8px; transition: .15s;
+  }
+  .shop-item:hover { border-color: #00e676; }
+  .shop-emoji { font-size: 36px; flex-shrink: 0; width: 48px; text-align: center; }
+  .shop-info { flex: 1; }
+  .shop-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .shop-effect { font-size: 11px; color: #00e676; font-weight: 600; }
+  .shop-buy {
+    padding: 10px 14px; border: none; border-radius: 10px; cursor: pointer;
+    font-weight: 800; font-size: 13px; white-space: nowrap;
+    background: linear-gradient(90deg, #00c853, #1de9b6); color: #06281a;
+    transition: .15s;
+  }
+  .shop-buy:hover:not(:disabled) { filter: brightness(1.1); }
+  .shop-buy:active:not(:disabled) { transform: scale(0.96); }
+  .shop-buy:disabled { opacity: .35; cursor: not-allowed; filter: grayscale(1); }
+
+  /* Панель выбора количества людей */
+  .people-selector {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: #0c1116; border: 1px solid #2a3441; border-radius: 12px;
+    padding: 12px; margin-bottom: 12px;
+  }
+  .people-label { font-size: 13px; color: #8a99ad; font-weight: 600; }
+  .people-controls { display: flex; align-items: center; gap: 10px; }
+  .people-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid #2a3441; background: #1a2330; color: #00e676;
+    font-size: 20px; font-weight: 800; cursor: pointer; transition: .15s;
+    display: flex; align-items: center; justify-content: center; line-height: 1;
+  }
+  .people-btn:hover:not(:disabled) { border-color: #00e676; }
+  .people-btn:disabled { opacity: .35; cursor: not-allowed; }
+  .people-count {
+    font-size: 22px; font-weight: 800; color: #fff; min-width: 32px; text-align: center;
+  }
+
+  /* Статус сытости */
+  .food-status {
+    background: rgba(0,230,118,.1); border: 1px solid rgba(0,230,118,.3);
+    color: #69f0ae; font-size: 12px; padding: 10px 12px; border-radius: 10px;
+    margin-bottom: 12px; text-align: center; font-weight: 600;
+  }
+  .food-status.hungry {
+    background: rgba(255,82,82,.1); border-color: rgba(255,82,82,.3); color: #ff8a80;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .7; } }
 
   .modal-overlay {
     position: absolute; inset: 0; background: rgba(0,0,0,.75);
@@ -363,12 +304,21 @@
     0% { opacity: 1; transform: translateY(0); }
     100% { opacity: 0; transform: translateY(-80px); }
   }
+
+  .hunger-popup {
+    position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-20px);
+    background: #ff5252; color: #fff; padding: 14px 24px; border-radius: 16px;
+    font-weight: 700; font-size: 14px; box-shadow: 0 8px 30px rgba(255,82,82,.5);
+    z-index: 150; opacity: 0; pointer-events: none; transition: .3s;
+    text-align: center; max-width: 320px;
+  }
+  .hunger-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 <div class="phone">
 
-  <!-- ================= ЭКРАН РЕГИСТРАЦИИ ================= -->
+  <!-- РЕГИСТРАЦИЯ -->
   <div class="auth-screen" id="registerScreen">
     <div class="auth-logo">
       <div class="big">А <span>Банк</span></div>
@@ -394,7 +344,7 @@
     <div class="auth-switch">Уже есть аккаунт? <a id="toLogin">Войти</a></div>
   </div>
 
-  <!-- ================= ЭКРАН ВХОДА ================= -->
+  <!-- ВХОД -->
   <div class="auth-screen" id="loginScreen">
     <div class="auth-logo">
       <div class="big">А <span>Банк</span></div>
@@ -412,7 +362,7 @@
     <div class="auth-switch">Нет аккаунта? <a id="toRegister">Зарегистрироваться</a></div>
   </div>
 
-  <!-- ================= ОСНОВНОЙ ЭКРАН ================= -->
+  <!-- ОСНОВНОЙ ЭКРАН -->
   <div class="app-screen" id="appScreen">
 
     <div class="user-badge" id="userBadge">👤</div>
@@ -430,6 +380,7 @@
       <div class="status-row">
         <span class="dot" id="lockDot"></span>
         <span id="lockText">Управление заблокировано</span>
+        <span class="dependents-badge" id="dependentsBadge">👥 1 чел.</span>
       </div>
     </div>
 
@@ -437,11 +388,14 @@
       <button class="tab active" data-tab="earn">Заработок</button>
       <button class="tab" data-tab="topup">Начислить</button>
       <button class="tab" data-tab="withdraw">Списать</button>
+      <button class="tab" data-tab="shop">Магазин</button>
     </div>
 
     <div class="content">
 
+      <!-- ЗАРАБОТОК -->
       <div class="panel active" id="panel-earn">
+        <div class="food-status" id="foodStatus">🍽️ Вы сыты</div>
         <div class="game-card">
           <div class="game-title">🪙 Тапалка</div>
           <div class="game-desc">Нажимай на монету и получай <b style="color:#00e676">+0,05 ₽</b> за каждое нажатие!</div>
@@ -452,9 +406,9 @@
         </div>
       </div>
 
+      <!-- НАЧИСЛИТЬ -->
       <div class="panel" id="panel-topup">
         <div class="lock-note" id="topupLockNote">🔒 Начисление доступно только после ввода админ-пароля</div>
-
         <div class="game-card">
           <div class="game-title">💰 Начислить деньги</div>
           <div class="game-desc">Введи любую сумму и нажми «Начислить».</div>
@@ -474,9 +428,9 @@
         </div>
       </div>
 
+      <!-- СПИСАТЬ -->
       <div class="panel" id="panel-withdraw">
         <div class="lock-note" id="withdrawLockNote">🔒 Списание доступно только после ввода админ-пароля</div>
-
         <div class="game-card">
           <div class="game-title">💸 Списать деньги</div>
           <div class="game-desc">Введи любую сумму и нажми «Списать».</div>
@@ -494,11 +448,29 @@
             <button class="quick-btn danger withdraw-quick" data-amount="5000" disabled>− 5 000 ₽</button>
           </div>
         </div>
-
         <div class="game-card">
           <div class="game-title">🔄 Сброс</div>
           <div class="game-desc">Обнулить баланс и статистику клиента.</div>
           <button class="btn secondary" id="resetBtn" disabled>Сбросить всё</button>
+        </div>
+      </div>
+
+      <!-- МАГАЗИН -->
+      <div class="panel" id="panel-shop">
+        <div class="game-card">
+          <div class="game-title">🛒 Магазин еды</div>
+          <div class="game-desc">Выбери, на сколько человек покупаешь. Цена умножается на количество.</div>
+
+          <div class="people-selector">
+            <div class="people-label">👥 Покупаю на:</div>
+            <div class="people-controls">
+              <button class="people-btn" id="peopleMinus" disabled>−</button>
+              <span class="people-count" id="peopleCount">1</span>
+              <button class="people-btn" id="peoplePlus">+</button>
+            </div>
+          </div>
+
+          <div id="shopList"></div>
         </div>
       </div>
 
@@ -519,26 +491,39 @@
     </div>
   </div>
 
+  <div class="hunger-popup" id="hungerPopup">🍽️ Вы голодны! Купите еду в магазине</div>
+
   <div class="toast" id="toast"></div>
 
 </div>
 
 <script>
 // =====================================================
-//  🔑 АДМИН-ПАРОЛЬ (для начисления/списания)
+//  🔑 АДМИН-ПАРОЛЬ
 // =====================================================
 const ADMIN_PIN = "5167";
 // =====================================================
 
 const TAP_REWARD = 0.05;
-const USERS_KEY = "a_bank_users_v1";      // список пользователей (имя + пароль)
-const SESSION_KEY = "a_bank_session_v1";  // кто сейчас вошёл
-const SAVE_PREFIX = "a_bank_save_";       // префикс для сохранений баланса
+const HUNGER_INTERVAL_MS = 5 * 60 * 1000;
+
+// Цены x10
+const FOODS = [
+  { id: "bread",   emoji: "🍞", name: "Хлеб",        price: 50,   minutes: 1  },
+  { id: "egg",     emoji: "🍳", name: "Яичница",     price: 150,  minutes: 2  },
+  { id: "shawarma",emoji: "🌯", name: "Шаурма",      price: 300,  minutes: 4  },
+  { id: "burger",  emoji: "🍔", name: "Бургер",      price: 500,  minutes: 6  },
+  { id: "pizza",   emoji: "🍕", name: "Пицца",       price: 800,  minutes: 8  },
+  { id: "steak",   emoji: "🥩", name: "Стейк",       price: 1200, minutes: 10 }
+];
+
+const USERS_KEY = "a_bank_users_v1";
+const SESSION_KEY = "a_bank_session_v1";
+const SAVE_PREFIX = "a_bank_save_";
 
 const $ = id => document.getElementById(id);
 const toast = $("toast");
 
-// ---------- Утилиты ----------
 function showToast(msg, isError = false) {
   toast.textContent = msg;
   toast.className = "toast show" + (isError ? " error" : "");
@@ -557,20 +542,13 @@ function shake(el) {
 
 // ---------- Пользователи ----------
 function loadUsers() {
-  try {
-    return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
-  } catch { return []; }
+  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+  catch { return []; }
 }
+function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
+function findUser(name) { return loadUsers().find(u => u.name.toLowerCase() === name.toLowerCase()); }
 
-function saveUsers(users) {
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
-}
-
-function findUser(name) {
-  return loadUsers().find(u => u.name.toLowerCase() === name.toLowerCase());
-}
-
-// ---------- Сохранение игры ----------
+// ---------- Сохранение ----------
 function loadGame(username) {
   try {
     const raw = localStorage.getItem(SAVE_PREFIX + username.toLowerCase());
@@ -579,11 +557,14 @@ function loadGame(username) {
       return {
         balance: Number(s.balance) || 0,
         tapEarned: Number(s.tapEarned) || 0,
-        tapCount: Number(s.tapCount) || 0
+        tapCount: Number(s.tapCount) || 0,
+        hungry: !!s.hungry,
+        nextHungerAt: Number(s.nextHungerAt) || 0,
+        dependents: Math.max(1, Number(s.dependents) || 1)
       };
     }
   } catch {}
-  return { balance: 0, tapEarned: 0, tapCount: 0 };
+  return { balance: 0, tapEarned: 0, tapCount: 0, hungry: false, nextHungerAt: 0, dependents: 1 };
 }
 
 function saveGame() {
@@ -591,7 +572,10 @@ function saveGame() {
   localStorage.setItem(SAVE_PREFIX + state.username.toLowerCase(), JSON.stringify({
     balance: state.balance,
     tapEarned: state.tapEarned,
-    tapCount: state.tapCount
+    tapCount: state.tapCount,
+    hungry: state.hungry,
+    nextHungerAt: state.nextHungerAt,
+    dependents: state.dependents
   }));
 }
 
@@ -601,8 +585,14 @@ const state = {
   balance: 0,
   unlocked: false,
   tapEarned: 0,
-  tapCount: 0
+  tapCount: 0,
+  hungry: false,
+  nextHungerAt: 0,
+  dependents: 1,       // сколько людей кормим (включая себя)
+  buyFor: 1            // выбранное количество при покупке
 };
+
+let hungerTimer = null;
 
 // =====================================================
 //  ЭКРАНЫ
@@ -634,7 +624,9 @@ function showApp() {
   $("loginScreen").classList.remove("show");
   $("appScreen").classList.add("show");
   $("userBadge").textContent = "👤 " + state.username;
+  state.buyFor = 1;
   refresh();
+  startHungerTimer();
 }
 
 // =====================================================
@@ -646,26 +638,11 @@ $("regBtn").addEventListener("click", () => {
   const pin2 = $("regPin2").value.trim();
   const err = $("regError");
 
-  if (name.length < 2) {
-    err.textContent = "Имя должно быть не короче 2 символов";
-    return shake($("regName"));
-  }
-  if (findUser(name)) {
-    err.textContent = "Такое имя уже занято. Выбери другое.";
-    return shake($("regName"));
-  }
-  if (!/^\d{4}$/.test(pin)) {
-    err.textContent = "Пароль должен состоять ровно из 4 цифр";
-    return shake($("regPin"));
-  }
-  if (pin !== pin2) {
-    err.textContent = "Пароли не совпадают";
-    return shake($("regPin2"));
-  }
-  if (pin === ADMIN_PIN) {
-    err.textContent = "Этот пароль занят. Придумай другой (не как у админа).";
-    return shake($("regPin"));
-  }
+  if (name.length < 2) { err.textContent = "Имя должно быть не короче 2 символов"; return shake($("regName")); }
+  if (findUser(name)) { err.textContent = "Такое имя уже занято. Выбери другое."; return shake($("regName")); }
+  if (!/^\d{4}$/.test(pin)) { err.textContent = "Пароль должен состоять ровно из 4 цифр"; return shake($("regPin")); }
+  if (pin !== pin2) { err.textContent = "Пароли не совпадают"; return shake($("regPin2")); }
+  if (pin === ADMIN_PIN) { err.textContent = "Этот пароль занят. Придумай другой."; return shake($("regPin")); }
 
   const users = loadUsers();
   users.push({ name, pin });
@@ -673,10 +650,12 @@ $("regBtn").addEventListener("click", () => {
 
   state.username = name;
   const g = loadGame(name);
-  state.balance = g.balance;
-  state.tapEarned = g.tapEarned;
-  state.tapCount = g.tapCount;
-  state.unlocked = false;
+  Object.assign(state, {
+    balance: g.balance, tapEarned: g.tapEarned, tapCount: g.tapCount,
+    hungry: g.hungry, nextHungerAt: g.nextHungerAt, dependents: g.dependents, unlocked: false
+  });
+
+  if (!state.nextHungerAt) state.nextHungerAt = Date.now() + HUNGER_INTERVAL_MS;
 
   localStorage.setItem(SESSION_KEY, name);
   err.textContent = "";
@@ -691,29 +670,21 @@ $("loginBtn").addEventListener("click", () => {
   const pin = $("loginPin").value.trim();
   const err = $("loginError");
   const users = loadUsers();
-
-  // находим пользователя, который последним входил (или первого)
   const sessionName = localStorage.getItem(SESSION_KEY);
   let user = sessionName ? findUser(sessionName) : null;
   if (!user) user = users[0];
-
   if (!user) return showRegister();
 
-  if (!/^\d{4}$/.test(pin)) {
-    err.textContent = "Пароль — 4 цифры";
-    return shake($("loginPin"));
-  }
-  if (pin !== user.pin) {
-    err.textContent = "Неверный пароль";
-    return shake($("loginPin"));
-  }
+  if (!/^\d{4}$/.test(pin)) { err.textContent = "Пароль — 4 цифры"; return shake($("loginPin")); }
+  if (pin !== user.pin) { err.textContent = "Неверный пароль"; return shake($("loginPin")); }
 
   state.username = user.name;
   const g = loadGame(user.name);
-  state.balance = g.balance;
-  state.tapEarned = g.tapEarned;
-  state.tapCount = g.tapCount;
-  state.unlocked = false;
+  Object.assign(state, {
+    balance: g.balance, tapEarned: g.tapEarned, tapCount: g.tapCount,
+    hungry: g.hungry, nextHungerAt: g.nextHungerAt, dependents: g.dependents, unlocked: false
+  });
+  if (!state.nextHungerAt) state.nextHungerAt = Date.now() + HUNGER_INTERVAL_MS;
 
   localStorage.setItem(SESSION_KEY, user.name);
   err.textContent = "";
@@ -723,7 +694,6 @@ $("loginBtn").addEventListener("click", () => {
 
 $("loginPin").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
 $("regPin2").addEventListener("keydown", e => { if (e.key === "Enter") $("regBtn").click(); });
-
 $("toLogin").addEventListener("click", showLogin);
 $("toRegister").addEventListener("click", showRegister);
 
@@ -734,18 +704,18 @@ function updateBalance() {
   $("balance").innerHTML = formatMoney(state.balance) + " <small>₽</small>";
 }
 
+function updateDependentsBadge() {
+  $("dependentsBadge").textContent = "👥 " + state.dependents + " чел.";
+}
+
 function updateLockUI() {
   const lockNotes = [$("topupLockNote"), $("withdrawLockNote")];
-
   if (state.unlocked) {
     $("lockDot").classList.add("on");
     $("lockText").textContent = "Управление разблокировано";
     $("adminBtn").classList.add("unlocked");
     $("adminBtn").textContent = "✓";
-    lockNotes.forEach(n => {
-      n.classList.add("unlocked");
-      n.textContent = "✅ Админ-пароль введён — управление открыто";
-    });
+    lockNotes.forEach(n => { n.classList.add("unlocked"); n.textContent = "✅ Админ-пароль введён — управление открыто"; });
   } else {
     $("lockDot").classList.remove("on");
     $("lockText").textContent = "Управление заблокировано";
@@ -756,7 +726,6 @@ function updateLockUI() {
     lockNotes[1].classList.remove("unlocked");
     lockNotes[1].textContent = "🔒 Списание доступно только после ввода админ-пароля";
   }
-
   document.querySelectorAll(".topup-quick, .withdraw-quick, .amount-apply").forEach(b => b.disabled = !state.unlocked);
   $("resetBtn").disabled = !state.unlocked;
 }
@@ -766,22 +735,172 @@ function updateTapStats() {
   $("tapCount").textContent = state.tapCount;
 }
 
+function updateFoodStatus() {
+  const el = $("foodStatus");
+  if (!el) return;
+  if (state.hungry) {
+    el.className = "food-status hungry";
+    el.textContent = `🍽️ Вы голодны${state.dependents > 1 ? " (и " + (state.dependents - 1) + " чел. на попечении)" : ""}! Купите еду`;
+  } else {
+    el.className = "food-status";
+    el.textContent = `🍽️ Вы сыты${state.dependents > 1 ? " (кормите " + state.dependents + " чел.)" : ""}`;
+  }
+}
+
+function updatePeopleSelector() {
+  $("peopleCount").textContent = state.buyFor;
+  $("peopleMinus").disabled = state.buyFor <= 1;
+  $("peoplePlus").disabled = state.buyFor >= 20; // максимум 20
+}
+
 function refresh() {
   updateBalance();
   updateLockUI();
   updateTapStats();
+  updateFoodStatus();
+  updateDependentsBadge();
+  updatePeopleSelector();
+  renderShop();
   saveGame();
 }
 
-// ---------- Выход ----------
+// =====================================================
+//  ГОЛОД
+// =====================================================
+function showHungerPopup() {
+  const p = $("hungerPopup");
+  const extra = state.dependents > 1 ? ` (${state.dependents} чел.)` : "";
+  p.textContent = `🍽️ Вы голодны${extra}! Купите еду в магазине`;
+  p.classList.add("show");
+  setTimeout(() => p.classList.remove("show"), 4000);
+}
+
+function becomeHungry() {
+  state.hungry = true;
+  state.nextHungerAt = 0;
+  updateFoodStatus();
+  renderShop();
+  saveGame();
+  showHungerPopup();
+  showToast("🍽️ Вы голодны! Купите еду", true);
+}
+
+function scheduleHunger() {
+  clearTimeout(hungerTimer);
+  if (state.hungry) return;
+  const now = Date.now();
+  if (!state.nextHungerAt || state.nextHungerAt <= now) {
+    becomeHungry();
+    return;
+  }
+  const wait = state.nextHungerAt - now;
+  hungerTimer = setTimeout(() => {
+    if (!state.hungry && Date.now() >= state.nextHungerAt) {
+      becomeHungry();
+    }
+  }, wait);
+}
+
+function startHungerTimer() {
+  if (state.hungry) {
+    updateFoodStatus();
+    renderShop();
+  } else {
+    if (state.nextHungerAt && Date.now() >= state.nextHungerAt) {
+      becomeHungry();
+    } else {
+      scheduleHunger();
+    }
+  }
+}
+
+// =====================================================
+//  МАГАЗИН
+// =====================================================
+function renderShop() {
+  const list = $("shopList");
+  if (!list) return;
+  list.innerHTML = "";
+  FOODS.forEach(food => {
+    const totalPrice = food.price * state.buyFor;
+    const item = document.createElement("div");
+    item.className = "shop-item";
+    item.innerHTML = `
+      <div class="shop-emoji">${food.emoji}</div>
+      <div class="shop-info">
+        <div class="shop-name">${food.name}</div>
+        <div class="shop-effect">${food.minutes} мин • ${state.buyFor} чел.</div>
+      </div>
+      <button class="shop-buy" data-id="${food.id}">${formatMoney(totalPrice)} ₽</button>
+    `;
+    list.appendChild(item);
+  });
+
+  list.querySelectorAll(".shop-buy").forEach(btn => {
+    btn.addEventListener("click", () => buyFood(btn.dataset.id));
+  });
+
+  updateShopButtons();
+}
+
+function updateShopButtons() {
+  document.querySelectorAll(".shop-buy").forEach(btn => {
+    const food = FOODS.find(f => f.id === btn.dataset.id);
+    if (!food) return;
+    const total = food.price * state.buyFor;
+    btn.disabled = state.balance < total;
+  });
+}
+
+function buyFood(id) {
+  const food = FOODS.find(f => f.id === id);
+  if (!food) return;
+  const total = food.price * state.buyFor;
+  if (state.balance < total) {
+    showToast("Недостаточно средств", true);
+    return;
+  }
+  state.balance -= total;
+  // запоминаем количество людей, на которых куплено
+  state.dependents = state.buyFor;
+  state.hungry = false;
+  state.nextHungerAt = Date.now() + food.minutes * 60 * 1000;
+  updateBalance();
+  updateFoodStatus();
+  updateDependentsBadge();
+  updateShopButtons();
+  saveGame();
+  scheduleHunger();
+  showToast(`✅ Куплено на ${state.buyFor} чел. (${formatMoney(total)} ₽). Сытость: ${food.minutes} мин`);
+}
+
+// Кнопки выбора количества людей
+$("peopleMinus").addEventListener("click", () => {
+  if (state.buyFor > 1) {
+    state.buyFor--;
+    updatePeopleSelector();
+    renderShop();
+  }
+});
+$("peoplePlus").addEventListener("click", () => {
+  if (state.buyFor < 20) {
+    state.buyFor++;
+    updatePeopleSelector();
+    renderShop();
+  }
+});
+
+// =====================================================
+//  ОСТАЛЬНОЕ
+// =====================================================
 $("logoutBtn").addEventListener("click", () => {
   saveGame();
+  clearTimeout(hungerTimer);
   state.unlocked = false;
   localStorage.removeItem(SESSION_KEY);
   showLogin();
 });
 
-// ---------- Модалка админ-пароля ----------
 function openPinModal() {
   if (state.unlocked) {
     state.unlocked = false;
@@ -813,7 +932,6 @@ $("submitPin").addEventListener("click", () => {
 $("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") $("submitPin").click(); });
 $("pinModal").addEventListener("click", e => { if (e.target === $("pinModal")) $("pinModal").classList.remove("show"); });
 
-// ---------- Табы ----------
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
@@ -823,7 +941,6 @@ document.querySelectorAll(".tab").forEach(tab => {
   });
 });
 
-// ---------- Начисление ----------
 function doTopup(amount) {
   if (!state.unlocked) return showToast("Сначала введите админ-пароль", true);
   if (!amount || amount <= 0) return showToast("Введите сумму больше нуля", true);
@@ -831,7 +948,6 @@ function doTopup(amount) {
   refresh();
   showToast(`💰 Начислено ${formatMoney(amount)} ₽`);
 }
-
 $("topupApply").addEventListener("click", () => {
   doTopup(parseFloat($("topupInput").value));
   $("topupInput").value = "";
@@ -841,7 +957,6 @@ document.querySelectorAll(".topup-quick").forEach(btn => {
   btn.addEventListener("click", () => doTopup(Number(btn.dataset.amount)));
 });
 
-// ---------- Списание ----------
 function doWithdraw(amount) {
   if (!state.unlocked) return showToast("Сначала введите админ-пароль", true);
   if (!amount || amount <= 0) return showToast("Введите сумму больше нуля", true);
@@ -850,7 +965,6 @@ function doWithdraw(amount) {
   refresh();
   showToast(`💸 Списано ${formatMoney(amount)} ₽`);
 }
-
 $("withdrawApply").addEventListener("click", () => {
   doWithdraw(parseFloat($("withdrawInput").value));
   $("withdrawInput").value = "";
@@ -860,19 +974,22 @@ document.querySelectorAll(".withdraw-quick").forEach(btn => {
   btn.addEventListener("click", () => doWithdraw(Number(btn.dataset.amount)));
 });
 
-// ---------- Сброс ----------
 $("resetBtn").addEventListener("click", () => {
   if (!state.unlocked) return showToast("Сначала введите админ-пароль", true);
   state.balance = 0;
   state.tapEarned = 0;
   state.tapCount = 0;
+  state.hungry = false;
+  state.nextHungerAt = Date.now() + HUNGER_INTERVAL_MS;
+  state.dependents = 1;
+  state.buyFor = 1;
+  clearTimeout(hungerTimer);
   refresh();
+  scheduleHunger();
   showToast("🔄 Всё сброшено");
 });
 
-// ---------- Тапалка ----------
 const tapCoin = $("tapCoin");
-
 function doTap() {
   state.balance += TAP_REWARD;
   state.tapEarned += TAP_REWARD;
@@ -894,27 +1011,18 @@ function doTap() {
 
   updateBalance();
   updateTapStats();
+  updateShopButtons();
   saveGame();
 }
-
 tapCoin.addEventListener("click", doTap);
 tapCoin.addEventListener("touchstart", e => { e.preventDefault(); doTap(); }, { passive: false });
 
-// =====================================================
-//  СТАРТ
-// =====================================================
 (function init() {
   const users = loadUsers();
   const sessionName = localStorage.getItem(SESSION_KEY);
-
-  if (users.length === 0) {
-    showRegister();          // первый запуск — регистрация
-  } else if (sessionName && findUser(sessionName)) {
-    // был вход — просим ввести пароль заново
-    showLogin();
-  } else {
-    showLogin();
-  }
+  if (users.length === 0) showRegister();
+  else if (sessionName && findUser(sessionName)) showLogin();
+  else showLogin();
 })();
 </script>
 </body>
