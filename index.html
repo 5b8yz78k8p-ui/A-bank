@@ -121,7 +121,7 @@
 
   .tabs { display: flex; padding: 16px 16px 0; gap: 4px; overflow-x: auto; }
   .tab {
-    flex: 1; min-width: 70px; padding: 10px 4px; text-align: center; font-size: 12px; font-weight: 600;
+    flex: 1; min-width: 64px; padding: 10px 4px; text-align: center; font-size: 11px; font-weight: 600;
     color: #8a99ad; background: transparent; border: none; cursor: pointer;
     border-bottom: 2px solid transparent; transition: .2s; white-space: nowrap;
   }
@@ -222,6 +222,39 @@
   .shop-buy:hover:not(:disabled) { filter: brightness(1.1); }
   .shop-buy:active:not(:disabled) { transform: scale(0.96); }
   .shop-buy:disabled { opacity: .35; cursor: not-allowed; filter: grayscale(1); }
+
+  /* Жильё */
+  .home-status {
+    background: rgba(0,230,118,.1); border: 1px solid rgba(0,230,118,.3);
+    color: #69f0ae; font-size: 12px; padding: 10px 12px; border-radius: 10px;
+    margin-bottom: 12px; text-align: center; font-weight: 600;
+  }
+  .home-status.homeless {
+    background: rgba(255,82,82,.1); border-color: rgba(255,82,82,.3); color: #ff8a80;
+    animation: pulse 1s infinite;
+  }
+
+  .room-item {
+    display: flex; align-items: center; gap: 12px;
+    background: #0c1116; border: 1px solid #2a3441; border-radius: 12px;
+    padding: 14px; margin-bottom: 10px; transition: .15s;
+  }
+  .room-item.current { border-color: #00e676; box-shadow: 0 0 12px rgba(0,230,118,.3); }
+  .room-emoji { font-size: 40px; flex-shrink: 0; width: 52px; text-align: center; }
+  .room-info { flex: 1; }
+  .room-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .room-desc { font-size: 11px; color: #8a99ad; margin-bottom: 2px; }
+  .room-price { font-size: 12px; color: #00e676; font-weight: 700; }
+  .room-btn {
+    padding: 10px 14px; border: none; border-radius: 10px; cursor: pointer;
+    font-weight: 800; font-size: 12px; white-space: nowrap;
+    background: linear-gradient(90deg, #00c853, #1de9b6); color: #06281a;
+    transition: .15s;
+  }
+  .room-btn:hover:not(:disabled) { filter: brightness(1.1); }
+  .room-btn:active:not(:disabled) { transform: scale(0.96); }
+  .room-btn:disabled { opacity: .35; cursor: not-allowed; filter: grayscale(1); }
+  .room-btn.leave { background: #2a3441; color: #ff8a80; }
 
   .people-selector {
     display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -385,6 +418,7 @@
       <button class="tab" data-tab="topup">Начислить</button>
       <button class="tab" data-tab="withdraw">Списать</button>
       <button class="tab" data-tab="shop">Магазин</button>
+      <button class="tab" data-tab="home">Жильё</button>
     </div>
 
     <div class="content">
@@ -470,6 +504,17 @@
         </div>
       </div>
 
+      <!-- ЖИЛЬЁ -->
+      <div class="panel" id="panel-home">
+        <div class="home-status" id="homeStatus">🚪 У вас нет жилья. Снимите комнату!</div>
+
+        <div class="game-card">
+          <div class="game-title">🏠 Жильё</div>
+          <div class="game-desc">Аренда действует <b style="color:#00e676">20 минут</b>. Чем лучше комната — тем дороже.</div>
+          <div id="roomsList"></div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -501,9 +546,8 @@ const ADMIN_PIN = "5167";
 // =====================================================
 
 const TAP_REWARD = 0.05;
-const HUNGER_INTERVAL_MS = 5 * 60 * 1000;
 
-// Цены x10
+// Еда
 const FOODS = [
   { id: "bread",   emoji: "🍞", name: "Хлеб",        price: 50,   minutes: 1  },
   { id: "egg",     emoji: "🍳", name: "Яичница",     price: 150,  minutes: 2  },
@@ -511,6 +555,14 @@ const FOODS = [
   { id: "burger",  emoji: "🍔", name: "Бургер",      price: 500,  minutes: 6  },
   { id: "pizza",   emoji: "🍕", name: "Пицца",       price: 800,  minutes: 8  },
   { id: "steak",   emoji: "🥩", name: "Стейк",       price: 1200, minutes: 10 }
+];
+
+// 🆕 Жильё: аренда за 20 минут
+const RENT_MINUTES = 20;
+const ROOMS = [
+  { id: 1, emoji: "🏚️", name: "Комната №1", desc: "Худшая, но дешёвая", price: 10000 },
+  { id: 2, emoji: "🏠", name: "Комната №2", desc: "Средняя, уютная",    price: 30000 },
+  { id: 3, emoji: "🏰", name: "Комната №3", desc: "Люкс, всё включено", price: 50000 }
 ];
 
 const USERS_KEY = "a_bank_users_v1";
@@ -552,14 +604,19 @@ function loadGame(username) {
         balance: Number(s.balance) || 0,
         tapEarned: Number(s.tapEarned) || 0,
         tapCount: Number(s.tapCount) || 0,
-        // голоден = false по умолчанию (т.е. сыт)
         hungry: s.hungry !== undefined ? !!s.hungry : false,
         nextHungerAt: Number(s.nextHungerAt) || 0,
-        dependents: Math.max(1, Number(s.dependents) || 1)
+        dependents: Math.max(1, Number(s.dependents) || 1),
+        // 🆕 жильё
+        currentRoom: Number(s.currentRoom) || 0,        // 0 = нет жилья
+        rentUntil: Number(s.rentUntil) || 0             // время окончания аренды
       };
     }
   } catch {}
-  return { balance: 0, tapEarned: 0, tapCount: 0, hungry: false, nextHungerAt: 0, dependents: 1 };
+  return {
+    balance: 0, tapEarned: 0, tapCount: 0, hungry: false, nextHungerAt: 0,
+    dependents: 1, currentRoom: 0, rentUntil: 0
+  };
 }
 
 function saveGame() {
@@ -570,7 +627,9 @@ function saveGame() {
     tapCount: state.tapCount,
     hungry: state.hungry,
     nextHungerAt: state.nextHungerAt,
-    dependents: state.dependents
+    dependents: state.dependents,
+    currentRoom: state.currentRoom,
+    rentUntil: state.rentUntil
   }));
 }
 
@@ -580,13 +639,17 @@ const state = {
   unlocked: false,
   tapEarned: 0,
   tapCount: 0,
-  hungry: false,      // false = сыт (можно зарабатывать)
+  hungry: false,
   nextHungerAt: 0,
   dependents: 1,
-  buyFor: 1
+  buyFor: 1,
+  currentRoom: 0,
+  rentUntil: 0
 };
 
 let hungerTimer = null;
+let rentTimer = null;
+let rentTickInterval = null;
 
 // =====================================================
 //  ЭКРАНЫ
@@ -621,6 +684,7 @@ function showApp() {
   state.buyFor = 1;
   refresh();
   startHungerTimer();
+  startRentTimer();
 }
 
 // =====================================================
@@ -646,8 +710,8 @@ $("regBtn").addEventListener("click", () => {
   const g = loadGame(name);
   Object.assign(state, {
     balance: g.balance, tapEarned: g.tapEarned, tapCount: g.tapCount,
-    // новый игрок СЫТ (можно зарабатывать сразу)
-    hungry: false, nextHungerAt: 0, dependents: g.dependents, unlocked: false
+    hungry: false, nextHungerAt: 0, dependents: g.dependents, unlocked: false,
+    currentRoom: g.currentRoom, rentUntil: g.rentUntil
   });
 
   localStorage.setItem(SESSION_KEY, name);
@@ -675,7 +739,8 @@ $("loginBtn").addEventListener("click", () => {
   const g = loadGame(user.name);
   Object.assign(state, {
     balance: g.balance, tapEarned: g.tapEarned, tapCount: g.tapCount,
-    hungry: g.hungry, nextHungerAt: g.nextHungerAt, dependents: g.dependents, unlocked: false
+    hungry: g.hungry, nextHungerAt: g.nextHungerAt, dependents: g.dependents, unlocked: false,
+    currentRoom: g.currentRoom, rentUntil: g.rentUntil
   });
 
   localStorage.setItem(SESSION_KEY, user.name);
@@ -727,27 +792,44 @@ function updateTapStats() {
   $("tapCount").textContent = state.tapCount;
 }
 
-// Обновление статуса и внешнего вида тапалки
 function updateFoodStatus() {
   const el = $("foodStatus");
   const coin = $("tapCoin");
   if (!el) return;
 
   if (state.hungry) {
-    // ГОЛОДЕН = нельзя зарабатывать
     el.className = "food-status hungry";
     el.textContent = state.dependents > 1
       ? `😋 Вы голодны (${state.dependents} чел.) — сначала поешьте!`
       : "😋 Вы голодны — сначала поешьте!";
     coin.classList.add("disabled");
   } else {
-    // СЫТ = можно зарабатывать
     el.className = "food-status";
     el.textContent = state.dependents > 1
       ? `🍽️ Вы сыты (${state.dependents} чел.) — можно зарабатывать!`
       : "🍽️ Вы сыты — можно зарабатывать!";
     coin.classList.remove("disabled");
   }
+}
+
+// 🆕 Статус жилья
+function updateHomeStatus() {
+  const el = $("homeStatus");
+  if (!el) return;
+
+  if (!state.currentRoom || !state.rentUntil || Date.now() >= state.rentUntil) {
+    el.className = "home-status homeless";
+    el.textContent = "🚪 У вас нет жилья. Снимите комнату!";
+    return;
+  }
+
+  const room = ROOMS.find(r => r.id === state.currentRoom);
+  const leftMs = state.rentUntil - Date.now();
+  const leftMin = Math.max(0, Math.floor(leftMs / 60000));
+  const leftSec = Math.max(0, Math.floor((leftMs % 60000) / 1000));
+
+  el.className = "home-status";
+  el.textContent = `🏠 Вы живёте в «${room.name}». Осталось: ${leftMin} мин ${leftSec} сек`;
 }
 
 function updatePeopleSelector() {
@@ -763,12 +845,14 @@ function refresh() {
   updateFoodStatus();
   updateDependentsBadge();
   updatePeopleSelector();
+  updateHomeStatus();
   renderShop();
+  renderRooms();
   saveGame();
 }
 
 // =====================================================
-//  ГОЛОД / СЫТОСТЬ
+//  ГОЛОД
 // =====================================================
 function showHungerPopup() {
   const p = $("hungerPopup");
@@ -778,7 +862,6 @@ function showHungerPopup() {
   setTimeout(() => p.classList.remove("show"), 4000);
 }
 
-// Человек проголодался — теперь НЕЛЬЗЯ зарабатывать
 function becomeHungry() {
   state.hungry = true;
   state.nextHungerAt = 0;
@@ -788,33 +871,123 @@ function becomeHungry() {
   showToast("😋 Вы голодны! Купите еду, чтобы зарабатывать", true);
 }
 
-// Человек поел — теперь МОЖНО зарабатывать, но через N минут снова проголодается
 function scheduleHungerAfterEating(minutes) {
   clearTimeout(hungerTimer);
   const wait = minutes * 60 * 1000;
   state.nextHungerAt = Date.now() + wait;
   saveGame();
-
-  hungerTimer = setTimeout(() => {
-    becomeHungry();
-  }, wait);
+  hungerTimer = setTimeout(() => becomeHungry(), wait);
 }
 
 function startHungerTimer() {
-  // если сейчас голоден — таймер не нужен, нужно есть
-  if (state.hungry) {
-    updateFoodStatus();
-    return;
-  }
-  // если сыт — проверяем, не пора ли уже проголодаться
+  if (state.hungry) { updateFoodStatus(); return; }
   const now = Date.now();
-  if (state.nextHungerAt && state.nextHungerAt <= now) {
-    becomeHungry();
-  } else if (state.nextHungerAt) {
+  if (state.nextHungerAt && state.nextHungerAt <= now) becomeHungry();
+  else if (state.nextHungerAt) {
     const wait = state.nextHungerAt - now;
     clearTimeout(hungerTimer);
     hungerTimer = setTimeout(() => becomeHungry(), wait);
   }
+}
+
+// =====================================================
+//  ЖИЛЬЁ
+// =====================================================
+function renderRooms() {
+  const list = $("roomsList");
+  if (!list) return;
+  list.innerHTML = "";
+
+  ROOMS.forEach(room => {
+    const isCurrent = state.currentRoom === room.id && state.rentUntil > Date.now();
+    const item = document.createElement("div");
+    item.className = "room-item" + (isCurrent ? " current" : "");
+    item.innerHTML = `
+      <div class="room-emoji">${room.emoji}</div>
+      <div class="room-info">
+        <div class="room-name">${room.name}</div>
+        <div class="room-desc">${room.desc}</div>
+        <div class="room-price">${formatMoney(room.price)} ₽ / ${RENT_MINUTES} мин</div>
+      </div>
+      <button class="room-btn" data-id="${room.id}">${isCurrent ? "Продлить" : "Снять"}</button>
+    `;
+    list.appendChild(item);
+  });
+
+  list.querySelectorAll(".room-btn").forEach(btn => {
+    btn.addEventListener("click", () => rentRoom(Number(btn.dataset.id)));
+  });
+
+  updateRoomButtons();
+}
+
+function updateRoomButtons() {
+  document.querySelectorAll(".room-btn").forEach(btn => {
+    const room = ROOMS.find(r => r.id === Number(btn.dataset.id));
+    if (!room) return;
+    btn.disabled = state.balance < room.price;
+  });
+}
+
+function rentRoom(id) {
+  const room = ROOMS.find(r => r.id === id);
+  if (!room) return;
+  if (state.balance < room.price) {
+    showToast("Недостаточно средств для аренды", true);
+    return;
+  }
+  state.balance -= room.price;
+  state.currentRoom = room.id;
+  state.rentUntil = Date.now() + RENT_MINUTES * 60 * 1000;
+
+  updateBalance();
+  updateHomeStatus();
+  updateRoomButtons();
+  saveGame();
+  startRentTimer();
+  showToast(`🏠 Вы сняли «${room.name}» на ${RENT_MINUTES} мин`);
+}
+
+function evictFromRoom() {
+  if (!state.currentRoom) return;
+  const room = ROOMS.find(r => r.id === state.currentRoom);
+  state.currentRoom = 0;
+  state.rentUntil = 0;
+  updateHomeStatus();
+  renderRooms();
+  saveGame();
+  showToast(`🚪 Аренда «${room ? room.name : "комнаты"}» закончилась — вас выселили!`, true);
+  showRentPopup("🚪 Аренда закончилась! Оплатите жильё");
+}
+
+function startRentTimer() {
+  clearTimeout(rentTimer);
+  clearInterval(rentTickInterval);
+
+  // обновляем обратный отсчёт каждую секунду
+  rentTickInterval = setInterval(() => {
+    if (state.currentRoom && state.rentUntil) {
+      updateHomeStatus();
+    }
+  }, 1000);
+
+  if (!state.currentRoom || !state.rentUntil) return;
+
+  const now = Date.now();
+  if (state.rentUntil <= now) {
+    evictFromRoom();
+    return;
+  }
+  const wait = state.rentUntil - now;
+  rentTimer = setTimeout(() => evictFromRoom(), wait);
+}
+
+// всплывающее уведомление о выселении
+function showRentPopup(text) {
+  const p = $("hungerPopup");
+  p.textContent = text;
+  p.classList.add("show");
+  setTimeout(() => p.classList.remove("show"), 4000);
 }
 
 // =====================================================
@@ -838,11 +1011,9 @@ function renderShop() {
     `;
     list.appendChild(item);
   });
-
   list.querySelectorAll(".shop-buy").forEach(btn => {
     btn.addEventListener("click", () => buyFood(btn.dataset.id));
   });
-
   updateShopButtons();
 }
 
@@ -865,7 +1036,7 @@ function buyFood(id) {
   }
   state.balance -= total;
   state.dependents = state.buyFor;
-  state.hungry = false; // теперь сыт — МОЖНО зарабатывать
+  state.hungry = false;
   updateBalance();
   updateFoodStatus();
   updateDependentsBadge();
@@ -875,18 +1046,10 @@ function buyFood(id) {
 }
 
 $("peopleMinus").addEventListener("click", () => {
-  if (state.buyFor > 1) {
-    state.buyFor--;
-    updatePeopleSelector();
-    renderShop();
-  }
+  if (state.buyFor > 1) { state.buyFor--; updatePeopleSelector(); renderShop(); }
 });
 $("peoplePlus").addEventListener("click", () => {
-  if (state.buyFor < 20) {
-    state.buyFor++;
-    updatePeopleSelector();
-    renderShop();
-  }
+  if (state.buyFor < 20) { state.buyFor++; updatePeopleSelector(); renderShop(); }
 });
 
 // =====================================================
@@ -895,6 +1058,8 @@ $("peoplePlus").addEventListener("click", () => {
 $("logoutBtn").addEventListener("click", () => {
   saveGame();
   clearTimeout(hungerTimer);
+  clearTimeout(rentTimer);
+  clearInterval(rentTickInterval);
   state.unlocked = false;
   localStorage.removeItem(SESSION_KEY);
   showLogin();
@@ -982,14 +1147,17 @@ $("resetBtn").addEventListener("click", () => {
   state.nextHungerAt = 0;
   state.dependents = 1;
   state.buyFor = 1;
+  state.currentRoom = 0;
+  state.rentUntil = 0;
   clearTimeout(hungerTimer);
+  clearTimeout(rentTimer);
+  clearInterval(rentTickInterval);
   refresh();
   showToast("🔄 Всё сброшено");
 });
 
 const tapCoin = $("tapCoin");
 function doTap() {
-  // Нельзя зарабатывать, если голоден
   if (state.hungry) {
     showToast("😋 Вы голодны — сначала поешьте!", true);
     return;
@@ -1016,6 +1184,7 @@ function doTap() {
   updateBalance();
   updateTapStats();
   updateShopButtons();
+  updateRoomButtons();
   saveGame();
 }
 tapCoin.addEventListener("click", doTap);
