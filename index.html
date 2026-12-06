@@ -254,7 +254,6 @@
   .room-btn:active:not(:disabled) { transform: scale(0.96); }
   .room-btn:disabled { opacity: .35; cursor: not-allowed; filter: grayscale(1); }
 
-  /* 🆕 Прокачка */
   .upgrade-status {
     background: rgba(0,230,118,.1); border: 1px solid rgba(0,230,118,.3);
     color: #69f0ae; font-size: 13px; padding: 12px; border-radius: 10px;
@@ -490,6 +489,7 @@
             <button class="quick-btn topup-quick" data-amount="5000" disabled>+ 5 000 ₽</button>
             <button class="quick-btn topup-quick" data-amount="100000" disabled>+ 100 000 ₽</button>
             <button class="quick-btn topup-quick" data-amount="500000" disabled>+ 500 000 ₽</button>
+            <button class="quick-btn topup-quick" data-amount="1000000" disabled>+ 1 000 000 ₽</button>
           </div>
         </div>
       </div>
@@ -608,12 +608,13 @@ const ROOMS = [
   { id: 3, emoji: "🏰", name: "Комната №3", desc: "Люкс, всё включено", price: 50000 }
 ];
 
-// 🆕 Прокачка тапалки
+// Прокачка тапалки (5 уровней)
 const TAP_LEVELS = [
-  { level: 1, reward: 0.05,  price: 0      }, // старт
-  { level: 2, reward: 0.10,  price: 100000 }, // 10 копеек
-  { level: 3, reward: 0.50,  price: 200000 }, // 50 копеек
-  { level: 4, reward: 1.00,  price: 500000 }  // 1 рубль
+  { level: 1, reward: 0.05,  price: 0       }, // старт — 5 копеек
+  { level: 2, reward: 0.10,  price: 100000  }, // 10 копеек
+  { level: 3, reward: 0.50,  price: 200000  }, // 50 копеек
+  { level: 4, reward: 1.00,  price: 500000  }, // 1 рубль
+  { level: 5, reward: 10.00, price: 1000000 }  // 10 рублей 👑
 ];
 
 const USERS_KEY = "a_bank_users_v1";
@@ -660,7 +661,7 @@ function loadGame(username) {
         dependents: Math.max(1, Number(s.dependents) || 1),
         currentRoom: Number(s.currentRoom) || 0,
         rentUntil: Number(s.rentUntil) || 0,
-        tapLevel: Math.max(1, Number(s.tapLevel) || 1) // 🆕 уровень тапалки
+        tapLevel: Math.max(1, Number(s.tapLevel) || 1)
       };
     }
   } catch {}
@@ -704,7 +705,6 @@ let hungerTimer = null;
 let rentTimer = null;
 let rentTickInterval = null;
 
-// Текущая награда за тап
 function getTapReward() {
   const lvl = TAP_LEVELS.find(l => l.level === state.tapLevel) || TAP_LEVELS[0];
   return lvl.reward;
@@ -856,7 +856,6 @@ function updateFoodStatus() {
   const el = $("foodStatus");
   const coin = $("tapCoin");
   if (!el) return;
-
   if (state.hungry) {
     el.className = "food-status hungry";
     el.textContent = state.dependents > 1
@@ -1068,10 +1067,13 @@ function renderUpgrades() {
       disabled = !canBuy;
     }
 
+    // Эмодзи: 1-🥉, 2-🥈, 3-🥇, 4-💎, 5-👑
+    const emoji = lvl.level === 1 ? "🥉" : lvl.level === 2 ? "🥈" : lvl.level === 3 ? "🥇" : lvl.level === 4 ? "💎" : "👑";
+
     const item = document.createElement("div");
     item.className = "upgrade-item" + (isCurrent ? " active" : "") + (isPassed ? " locked" : "");
     item.innerHTML = `
-      <div class="upgrade-emoji">${lvl.level === 1 ? "🥉" : lvl.level === 2 ? "🥈" : lvl.level === 3 ? "🥇" : "💎"}</div>
+      <div class="upgrade-emoji">${emoji}</div>
       <div class="upgrade-info">
         <div class="upgrade-name">Уровень ${lvl.level}</div>
         <div class="upgrade-effect">${formatMoney(lvl.reward)} ₽ за тап</div>
