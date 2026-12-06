@@ -600,21 +600,23 @@ const FOODS = [
   { id: "steak",   emoji: "🥩", name: "Стейк",       price: 1200, minutes: 10 }
 ];
 
-// Жильё
+// Жильё (id начинается с 1, чтобы 0 = «нет жилья»)
 const RENT_MINUTES = 20;
 const ROOMS = [
-  { id: 1, emoji: "🏚️", name: "Комната №1", desc: "Худшая, но дешёвая", price: 10000 },
-  { id: 2, emoji: "🏠", name: "Комната №2", desc: "Средняя, уютная",    price: 30000 },
-  { id: 3, emoji: "🏰", name: "Комната №3", desc: "Люкс, всё включено", price: 50000 }
+  { id: 1, emoji: "📦", name: "Коробка для бомжа", desc: "Дешёво и сердито", price: 5000 },
+  { id: 2, emoji: "🏚️", name: "Комната №1", desc: "Худшая, но дешёвая", price: 10000 },
+  { id: 3, emoji: "🏠", name: "Комната №2", desc: "Средняя, уютная",    price: 30000 },
+  { id: 4, emoji: "🏰", name: "Комната №3", desc: "Люкс, всё включено", price: 50000 },
+  { id: 5, emoji: "👑", name: "Комната №4", desc: "Супер-люкс, лучше не бывает", price: 60000 }
 ];
 
-// Прокачка тапалки (5 уровней)
+// Прокачка тапалки
 const TAP_LEVELS = [
-  { level: 1, reward: 0.05,  price: 0       }, // старт — 5 копеек
-  { level: 2, reward: 0.10,  price: 100000  }, // 10 копеек
-  { level: 3, reward: 0.50,  price: 200000  }, // 50 копеек
-  { level: 4, reward: 1.00,  price: 500000  }, // 1 рубль
-  { level: 5, reward: 10.00, price: 1000000 }  // 10 рублей 👑
+  { level: 1, reward: 0.05,  price: 0       },
+  { level: 2, reward: 0.10,  price: 100000  },
+  { level: 3, reward: 0.50,  price: 200000  },
+  { level: 4, reward: 1.00,  price: 500000  },
+  { level: 5, reward: 10.00, price: 1000000 }
 ];
 
 const USERS_KEY = "a_bank_users_v1";
@@ -1008,7 +1010,7 @@ function evictFromRoom() {
   updateHomeStatus();
   renderRooms();
   saveGame();
-  showToast(`🚪 Аренда «${room ? room.name : "комнаты"}» закончилась — вас выселили!`, true);
+  showToast(`🚪 Аренда «${room ? room.name : "жилья"}» закончилась — вас выселили!`, true);
   showRentPopup("🚪 Аренда закончилась! Оплатите жильё");
 }
 
@@ -1033,7 +1035,7 @@ function showRentPopup(text) {
 }
 
 // =====================================================
-//  ПРОКАЧКА ТАПАЛКИ
+//  ПРОКАЧКА
 // =====================================================
 function renderUpgrades() {
   const list = $("upgradeList");
@@ -1054,20 +1056,11 @@ function renderUpgrades() {
     let btnClass = "upgrade-btn";
     let disabled = true;
 
-    if (isCurrent) {
-      btnLabel = "Текущий";
-      btnClass += " current";
-    } else if (isPassed) {
-      btnLabel = "✓ Куплено";
-      btnClass += " current";
-    } else if (!isNext) {
-      btnLabel = "Недоступно";
-    } else {
-      btnLabel = "Купить";
-      disabled = !canBuy;
-    }
+    if (isCurrent) { btnLabel = "Текущий"; btnClass += " current"; }
+    else if (isPassed) { btnLabel = "✓ Куплено"; btnClass += " current"; }
+    else if (!isNext) { btnLabel = "Недоступно"; }
+    else { btnLabel = "Купить"; disabled = !canBuy; }
 
-    // Эмодзи: 1-🥉, 2-🥈, 3-🥇, 4-💎, 5-👑
     const emoji = lvl.level === 1 ? "🥉" : lvl.level === 2 ? "🥈" : lvl.level === 3 ? "🥇" : lvl.level === 4 ? "💎" : "👑";
 
     const item = document.createElement("div");
